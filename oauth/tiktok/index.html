@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Connecting TikTok · Podcatcher</title>
+<style>body{font:16px/1.5 system-ui,sans-serif;display:grid;place-items:center;min-height:100vh;margin:0;background:#fff;color:#111}</style></head>
+<body><p>Connecting your TikTok to Podcatcher…</p>
+<script>
+// TikTok sends the sign-in back here (it only allows https on a verified domain). Hand it to the Podcatcher app.
+// The app's address travels in `state` as "<nonce>.<base64url(app origin)>"; with none, it is the local app.
+(function () {
+  var q = new URLSearchParams(location.search), state = q.get("state") || "", origin = "https://localhost:3443";
+  var dot = state.lastIndexOf(".");
+  if (dot > 0) { try { var o = atob(state.slice(dot + 1).replace(/-/g, "+").replace(/_/g, "/")); if (/^https:\/\/([a-z0-9-]+\.)*(podcatcher\.fm|localhost)(:\d+)?$/.test(o)) origin = o; } catch (e) {} }
+  location.replace(origin + "/api/social/tiktok/callback" + location.search);
+})();
+</script></body></html>
