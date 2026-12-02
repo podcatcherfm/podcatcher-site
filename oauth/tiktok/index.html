@@ -9,7 +9,7 @@
 (function () {
   var q = new URLSearchParams(location.search), state = q.get("state") || "", origin = "https://localhost:3443";
   var dot = state.lastIndexOf(".");
-  if (dot > 0) { try { var o = atob(state.slice(dot + 1).replace(/-/g, "+").replace(/_/g, "/")); if (/^https:\/\/([a-z0-9-]+\.)*(podcatcher\.fm|localhost)(:\d+)?$/.test(o)) origin = o; } catch (e) {} }
+  if (dot > 0) { try { var o = atob(state.slice(dot + 1).replace(/-/g, "+").replace(/_/g, "/")); if (/^https:\/\/([a-z0-9-]+\.)*podcatcher\.fm$/.test(o) || /^https?:\/\/localhost(:\d+)?$/.test(o)) origin = o; } catch (e) {} }
   location.replace(origin + "/api/social/tiktok/callback" + location.search);
 })();
 </script></body></html>
