@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>Contact · Podcatcher</title>
+<meta name="description" content="Get in touch with Podcatcher: early access, questions, media production, podcast production, or a privacy request.">
+<link rel="canonical" href="https://podcatcher.fm/contact">
+<link rel="icon" href="/wordmark.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@500&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/forms.css">
+</head>
+<body class="fm-page">
+
+<header class="nav"><div class="wrap">
+  <a class="logo" href="/" aria-label="Podcatcher home"><img src="/logo.png" alt="Podcatcher" width="700" height="320"></a>
+</div></header>
+
+<main class="fm">
+  <div class="wrap fm-in">
+    <aside class="fm-side">
+      <p class="eyebrow">Contact</p>
+      <h1>Say <em>hello.</em></h1>
+      <p class="lede">Early access, a question, media or podcast production, or something about your data. Pick what it's about and we'll only ask what we need.</p>
+      <ol class="fm-next">
+        <li><b>A real person reads it</b><span>Not a bot, not a ticket queue.</span></li>
+        <li><b>Reply within a day</b><span>Usually sooner on weekdays.</span></li>
+      </ol>
+    </aside>
+
+    <form class="fm-card" data-form data-endpoint="" novalidate>
+      <fieldset class="q" data-path="all"><legend>What's it about?</legend>
+        <div class="topics">
+          <label class="topic"><input type="radio" name="topic" value="early"><span><b>Get early access</b><i>Use Podcatcher for your show</i></span></label>
+          <label class="topic"><input type="radio" name="topic" value="general" checked><span><b>A question</b><i>About Podcatcher or anything else</i></span></label>
+          <label class="topic"><input type="radio" name="topic" value="production"><span><b>Media production</b><i>Brand films, events, interviews, content</i></span></label>
+          <label class="topic"><input type="radio" name="topic" value="podcast"><span><b>Podcast production</b><i>We record and produce your show</i></span></label>
+          <label class="topic"><input type="radio" name="topic" value="privacy"><span><b>Privacy or my data</b><i>See, fix or delete your data</i></span></label>
+        </div>
+      </fieldset>
+
+      <div class="row2">
+        <label class="q f" data-path="all"><span>Name</span><input name="name" autocomplete="name" required></label>
+        <label class="q f" data-path="all"><span>Email</span><input name="email" type="email" autocomplete="email" required></label>
+      </div>
+
+      <!-- early access -->
+      <fieldset class="q" data-path="early"><legend>Which sounds like you?</legend><div class="chips one">
+        <label><input type="radio" name="who_early" value="I make a podcast"><span>I make a podcast</span></label>
+        <label><input type="radio" name="who_early" value="I make podcasts for others"><span>I make podcasts for others</span></label></div></fieldset>
+      <div class="row2">
+        <label class="q f" data-path="early"><span>Show or company</span><input name="show"></label>
+        <label class="q f" data-path="early"><span>Link to it <small>YouTube, Spotify, Apple or a site</small></span><input name="show_link" type="url" placeholder="https://"></label>
+      </div>
+      <fieldset class="q" data-path="early"><legend>How often do you release?</legend><div class="chips one">
+        <label><input type="radio" name="cadence" value="Weekly or more"><span>Weekly or more</span></label>
+        <label><input type="radio" name="cadence" value="Every two weeks"><span>Every two weeks</span></label>
+        <label><input type="radio" name="cadence" value="Monthly"><span>Monthly</span></label>
+        <label><input type="radio" name="cadence" value="Not launched yet"><span>Not launched yet</span></label></div></fieldset>
+
+      <!-- media + podcast production -->
+      <label class="q f" data-path="production podcast"><span>Company or organisation <small>Optional</small></span><input name="company" autocomplete="organization"></label>
+      <fieldset class="q" data-path="production"><legend>What do you need? <small>Pick all that apply</small></legend><div class="chips">
+        <label><input type="checkbox" name="need" value="Brand film"><span>Brand film</span></label>
+        <label><input type="checkbox" name="need" value="Commercial"><span>Commercial</span></label>
+        <label><input type="checkbox" name="need" value="Event coverage"><span>Event coverage</span></label>
+        <label><input type="checkbox" name="need" value="Interviews or testimonials"><span>Interviews or testimonials</span></label>
+        <label><input type="checkbox" name="need" value="Social content"><span>Social content</span></label>
+        <label><input type="checkbox" name="need" value="Photography"><span>Photography</span></label></div></fieldset>
+      <fieldset class="q" data-path="podcast"><legend>Where's the show at?</legend><div class="chips one">
+        <label><input type="radio" name="stage" value="Starting a new show"><span>Starting a new show</span></label>
+        <label><input type="radio" name="stage" value="Existing show"><span>Existing show</span></label></div></fieldset>
+      <fieldset class="q" data-path="podcast"><legend>Where would you record?</legend><div class="chips one">
+        <label><input type="radio" name="where" value="In a studio"><span>In a studio</span></label>
+        <label><input type="radio" name="where" value="At my location"><span>At my location</span></label>
+        <label><input type="radio" name="where" value="Remote"><span>Remote</span></label>
+        <label><input type="radio" name="where" value="Not sure yet"><span>Not sure yet</span></label></div></fieldset>
+      <fieldset class="q" data-path="podcast"><legend>What do you need? <small>Pick all that apply</small></legend><div class="chips">
+        <label><input type="checkbox" name="pneed" value="Recording"><span>Recording</span></label>
+        <label><input type="checkbox" name="pneed" value="Editing"><span>Editing</span></label>
+        <label><input type="checkbox" name="pneed" value="Clips and shorts"><span>Clips and shorts</span></label>
+        <label><input type="checkbox" name="pneed" value="Thumbnails and titles"><span>Thumbnails and titles</span></label>
+        <label><input type="checkbox" name="pneed" value="Distribution"><span>Distribution</span></label>
+        <label><input type="checkbox" name="pneed" value="The whole thing"><span>The whole thing</span></label></div></fieldset>
+      <div class="row2">
+        <label class="q f" data-path="production"><span>Date, if you have one</span><input name="date" placeholder="e.g. March 14 or Q2"></label>
+        <label class="q f" data-path="production"><span>Where?</span><input name="location" placeholder="City or venue"></label>
+      </div>
+      <label class="q f" data-path="podcast"><span>Episodes a month</span>
+        <select name="episodes"><option value="">Choose one</option><option>1-2</option><option>3-4</option><option>5-8</option><option>More than 8</option><option>Not sure yet</option></select></label>
+      <label class="q f" data-path="production podcast"><span>Budget</span>
+        <select name="budget"><option value="">Choose a range</option><option>Under $2,500</option><option>$2,500 to $5,000</option><option>$5,000 to $15,000</option><option>$15,000 to $50,000</option><option>$50,000+</option><option>Not sure yet</option></select></label>
+
+      <!-- privacy: the route the privacy policy promises -->
+      <fieldset class="q" data-path="privacy"><legend>What would you like to do?</legend><div class="chips one">
+        <label><input type="radio" name="request" value="See my data"><span>See my data</span></label>
+        <label><input type="radio" name="request" value="Correct my data"><span>Correct my data</span></label>
+        <label><input type="radio" name="request" value="Delete my data"><span>Delete my data</span></label>
+        <label><input type="radio" name="request" value="Remove my face or voice data"><span>Remove my face or voice data</span></label>
+        <label><input type="radio" name="request" value="Opt out of engine learning"><span>Opt out of engine learning</span></label>
+        <label><input type="radio" name="request" value="Remove a free-preview clip"><span>Remove a free-preview clip</span></label>
+        <label><input type="radio" name="request" value="Appeal a decision"><span>Appeal a decision</span></label></div></fieldset>
+      <fieldset class="q" data-path="privacy"><legend>Which describes you?</legend><div class="chips one">
+        <label><input type="radio" name="who" value="I have an account"><span>I have an account</span></label>
+        <label><input type="radio" name="who" value="I appeared on a show"><span>I appeared on a show</span></label>
+        <label><input type="radio" name="who" value="I listen or watch"><span>I listen or watch</span></label>
+        <label><input type="radio" name="who" value="Acting for someone else"><span>Acting for someone else</span></label></div></fieldset>
+      <label class="q f" data-path="privacy"><span>Show, episode or link it's about <small>Helps us find it</small></span><input name="about"></label>
+
+      <label class="q f" data-path="all"><span data-msg-label>Message</span><textarea name="message" rows="5"></textarea></label>
+      <p class="fm-fine" data-path="privacy">We'll confirm it's you by email before acting, and reply within 30 days. More in our <a href="/privacy">privacy policy</a>.</p>
+
+      <input type="text" name="company_site" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
+      <div class="fm-nav"><button class="btn w full" type="submit" data-send>Send</button></div>
+      <p class="fm-msg" role="status" data-msg></p>
+
+      <div class="fm-done" data-done hidden>
+        <span class="tick" aria-hidden="true"></span>
+        <h2>Got it.</h2>
+        <p data-done-text>We'll reply within a day.</p>
+      </div>
+    </form>
+  </div>
+</main>
+
+<footer class="foot"><div class="wrap row">
+  <img src="/logo.png" alt="Podcatcher" width="700" height="320">
+  <nav aria-label="Footer"><a href="/contact">Contact</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></nav>
+  <div class="social"><a href="https://www.instagram.com/podcatcher.fm/" aria-label="Podcatcher on Instagram" rel="me noopener" target="_blank"><img src="/social-instagram.png" alt="" width="28" height="28"></a><a href="https://www.tiktok.com/@podcatcher.fm" aria-label="Podcatcher on TikTok" rel="me noopener" target="_blank"><img src="/social-tiktok.png" alt="" width="28" height="28"></a><a href="https://www.youtube.com/@podcatcher" aria-label="Podcatcher on YouTube" rel="me noopener" target="_blank"><img src="/social-youtube.png" alt="" width="28" height="28"></a><a href="https://www.linkedin.com/company/podcatcher/" aria-label="Podcatcher on LinkedIn" rel="me noopener" target="_blank"><img src="/social-linkedin.png" alt="" width="28" height="28"></a><a href="https://www.facebook.com/people/Podcatcher/61577664298441/" aria-label="Podcatcher on Facebook" rel="me noopener" target="_blank"><img src="/social-facebook.png" alt="" width="28" height="28"></a></div>
+</div><div class="wrap legal"><span>© 2026 Podcatcher · Austin, Texas</span></div></footer>
+<script src="/contact.js" defer></script>
+</body>
+</html>
