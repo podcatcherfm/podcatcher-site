@@ -272,12 +272,33 @@
       }, 250);
     };
     const startLive = async (L) => {
-      stopLive();
-      const box = document.createElement("div"); box.className = "live";
-      box.innerHTML = `<div class="poster16"></div><div class="frame16" style="opacity:0"><div id="ytp"></div></div>`;
+      // The old picture (their previous link, or the example) holds exactly as it is until the new link's thumbnail
+      // has loaded, then crossfades into it: nothing old flashes back, and there's no black gap.
+      const oldBox = live ? $(".live", demo) : null, oldPlayer = live && live.player;
+      if (oldBox) {
+        try { oldPlayer.mute(); } catch (_) {}
+        oldBox.classList.remove("live");
+        Object.assign(oldBox.style, { position: "absolute", inset: "0", zIndex: "1", overflow: "hidden", background: "#000" });
+        const of = oldBox.querySelector(".frame16"); if (of) of.style.position = "absolute";
+        const oi = oldBox.querySelector("iframe"); if (oi) { oi.id = ""; Object.assign(oi.style, { position: "absolute", inset: "0", width: "100%", height: "100%", border: "0" }); }
+        live = null;
+      } else stopLive();
+      const retire = () => { if (oldBox) { try { oldPlayer.destroy(); } catch (_) {} oldBox.remove(); } };
+      const box = document.createElement("div"); box.className = "live"; box.style.background = "transparent";
+      box.innerHTML = `<div class="poster16" style="opacity:0"></div><div class="frame16" style="opacity:0"><div class="ytp"></div></div>`;
       { const p = $(".poster16", box), th = (q) => `https://i.ytimg.com/vi/${L.vid}/${q}.jpg`;
-        Object.assign(p.style, { position: "absolute", top: "0", backgroundSize: "cover", backgroundPosition: "center", backgroundImage: `url(${th("mqdefault")})` });
-        const hi = new Image(); hi.onload = () => { if (hi.naturalWidth > 200) p.style.backgroundImage = `url(${hi.src})`; }; hi.src = th("maxresdefault"); }
+        Object.assign(p.style, { position: "absolute", top: "0", backgroundSize: "cover", backgroundPosition: "center", transition: "opacity 160ms ease-out" });
+        let shown = false, sharp = false;
+        const showPoster = (src, isSharp) => {
+          if (sharp) return; if (isSharp) sharp = true;
+          p.style.backgroundImage = `url(${src})`;
+          if (shown) return; shown = true; p.style.opacity = "1";
+          setTimeout(() => { box.style.background = ""; retire(); }, 170);
+        };
+        const mq = new Image(); mq.onload = () => showPoster(mq.src, false); mq.src = th("mqdefault");
+        const hi = new Image(); hi.onload = () => { if (hi.naturalWidth > 200) showPoster(hi.src, true); }; hi.src = th("maxresdefault");
+        setTimeout(() => { if (!shown) { shown = true; box.style.background = ""; retire(); } }, 1500);   // never wait on a slow image
+      }
       demo.appendChild(box); demo.classList.add("live"); v.pause(); v.muted = true;   // the example never plays under a visitor's own clip
       // full-bleed 9:16: the 16:9 player is sized to the frame's height and slid so the speaker (from the storyboard) sits centre
       live = { start: L.start, length: L.length || 45, ready: false, x: L.x ?? 0.5, plan: L.plan || null, server: L.start != null, track: L.track || null, exact: false, dip: false, reveal: true };
@@ -296,7 +317,7 @@
       live.place = place;
       place(); addEventListener("resize", place);
       const YT = await loadYT();
-      live.player = new YT.Player("ytp", {
+      live.player = new YT.Player($(".ytp", box), {
         videoId: L.vid, width: "100%", height: "100%",
         playerVars: { autoplay: 1, mute: 1, cc_load_policy: 0, controls: 0, rel: 0, playsinline: 1, iv_load_policy: 3, disablekb: 1, fs: 0,
                       ...(L.start != null ? { start: Math.floor(L.start) } : {}), origin: location.origin },
@@ -413,6 +434,7 @@
       form.addEventListener("submit", async (e) => {
         e.preventDefault(); quickShown = false;
         const myRun = ++runN; lastId = idOf(input.value) || lastId;
+        swapN++; $(".swap-hold", demo)?.remove();          // a swap still pending from the previous link never lands
         startProgress();
         // instant: YouTube's own player starts in the middle of the episode right now, before the server answers
         const idm = input.value.match(/(?:v=|youtu\.be\/|shorts\/|live\/|embed\/)([A-Za-z0-9_-]{11})/);
