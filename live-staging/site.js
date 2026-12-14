@@ -142,6 +142,11 @@
         $$("w", line).forEach((el) => { const x = words[+el.dataset.i]; if (!x) return; const on = t >= x.t - 0.03; el.classList.toggle("seen", on); el.classList.toggle("on", on && t < x.e + 0.06); });
       }
       if (live && live.ready && clock() > live.length) live.player.seekTo(live.start, true);   // loop the window
+      if (live && live.ready && live.track && !live.reveal && !live.dip) {      // follow whoever is on camera
+        const t = clock() + 0.15;                                 // the dip starts a beat before the cut
+        let e = null; for (const k of live.track) { if (k.t <= t) e = k; else break; }
+        if (e && Math.abs(e.x - live.x) > 0.02) followTo(e.x);
+      }
 
       { // split-screen shots: captions sit on the seam between the two people
         const plan = live ? null : shotsNow, t = clock();
@@ -255,13 +260,28 @@
       try { live.player.destroy(); } catch (_) {}
       $(".live", demo)?.remove(); demo.classList.remove("live"); live = null; clock = () => v.currentTime;
     };
+    // Following the speaker in YouTube's player: the crop only ever moves inside a quick dip to black that straddles
+    // the camera cut, so no frame plays in the wrong crop (the stray-frame rule) and to the eye it reads as the cut.
+    const followTo = (x) => {
+      const f = $(".live .frame16", demo); if (!f || !live) return;
+      live.dip = true; f.style.transition = "opacity 70ms ease-in"; f.style.opacity = "0";
+      setTimeout(() => {
+        if (!live) return; live.x = x; live.place && live.place();
+        f.style.transition = "opacity 150ms ease-out"; f.style.opacity = "";
+        setTimeout(() => { if (live) live.dip = false; f.style.transition = ""; }, 170);
+      }, 250);
+    };
     const startLive = async (L) => {
       stopLive();
       const box = document.createElement("div"); box.className = "live";
-      box.innerHTML = `<div class="frame16"><div id="ytp"></div></div>`;
+      box.innerHTML = `<div class="poster16"></div><div class="frame16" style="opacity:0"><div id="ytp"></div></div>`;
+      { const p = $(".poster16", box), th = (q) => `https://i.ytimg.com/vi/${L.vid}/${q}.jpg`;
+        Object.assign(p.style, { position: "absolute", top: "0", backgroundSize: "cover", backgroundPosition: "center", backgroundImage: `url(${th("mqdefault")})` });
+        const hi = new Image(); hi.onload = () => { if (hi.naturalWidth > 200) p.style.backgroundImage = `url(${hi.src})`; }; hi.src = th("maxresdefault"); }
       demo.appendChild(box); demo.classList.add("live"); v.pause(); v.muted = true;   // the example never plays under a visitor's own clip
       // full-bleed 9:16: the 16:9 player is sized to the frame's height and slid so the speaker (from the storyboard) sits centre
-      live = { start: L.start, length: L.length || 45, ready: false, x: L.x ?? 0.5, plan: L.plan || null, server: L.start != null };
+      live = { start: L.start, length: L.length || 45, ready: false, x: L.x ?? 0.5, plan: L.plan || null, server: L.start != null, track: L.track || null, exact: false, dip: false, reveal: true };
+      setTimeout(() => { if (live && live.reveal) { live.reveal = false; const b = $(".live .frame16", demo); if (b) b.style.opacity = ""; } }, 6000);   // never stay on the thumbnail
       // instant vertical: aim on the speaker's face (from YouTube's preview thumbnails) within a second or two.
       // Hard rule: this crop NEVER moves with the video. YouTube's player clock is too coarse to move a crop on the
       // exact frame of a camera cut, and a crop that moves late is a stray frame. It holds still until the
@@ -271,6 +291,7 @@
         const ch = demo.clientHeight, cw = demo.clientWidth, W = ch * 16 / 9;
         const left = Math.max(cw - W, Math.min(0, cw / 2 - live.x * W));
         Object.assign(f.style, { width: W + "px", height: ch + "px", left: left + "px", top: "0px" });
+        const p = $(".poster16", box); if (p) Object.assign(p.style, { width: W + "px", height: ch + "px", left: left + "px" });
       };
       live.place = place;
       place(); addEventListener("resize", place);
@@ -286,9 +307,13 @@
                                       live.start = d > 240 ? Math.min(Math.max(d * 0.45, 180), d * 0.9 - 60) : Math.max(0, (d - 45) / 2);
                                     }
                                     e.target.seekTo(live.start, true); e.target.playVideo(); live.ready = true;
-                                    clock = () => (live && live.ready ? live.player.getCurrentTime() - live.start : 0); },
+                                    let rawT = -1, rawAt = 0;
+                                    clock = () => { if (!live || !live.ready) return 0;
+                                      const raw = live.player.getCurrentTime(), now = performance.now();
+                                      if (raw !== rawT) { rawT = raw; rawAt = now; return raw - live.start; }
+                                      return raw - live.start + (live.player.getPlayerState() === 1 ? Math.min(0.5, (now - rawAt) / 1000) : 0); }; },
                   // YouTube re-applies the viewer's own caption setting whenever playback starts: switch it off every time
-                  onStateChange: (e) => { if (e.data === 1 && live && live.reveal) { setTimeout(() => { if (live) { live.reveal = false; const b = $(".live", demo); if (b) b.style.opacity = ""; } }, 220); }
+                  onStateChange: (e) => { if (e.data === 1 && live && live.reveal) { setTimeout(() => { if (live) { live.reveal = false; const b = $(".live .frame16", demo); if (b) { b.style.transition = "opacity 140ms ease-out"; b.style.opacity = ""; setTimeout(() => { b.style.transition = ""; $(".live .poster16", demo)?.remove(); }, 160); } } }, 60); }
                                         if (e.data === 1) { try { e.target.unloadModule("captions"); e.target.unloadModule("cc"); e.target.setOption("captions", "track", {}); } catch (_) {} } } },
       });
     };
@@ -377,9 +402,18 @@
         }, { once: true });
         setTimeout(show, 4000);                                // never hold forever on a slow connection
       };
+      let runN = 0, lastId = "";
+      const idOf = (s) => (s.match(/(?:v=|youtu\.be\/|shorts\/|live\/|embed\/)([A-Za-z0-9_-]{11})/) || [])[1];
+      // paste = go: a YouTube link starts the moment it lands in the box, no click needed
+      input.addEventListener("input", () => { const id = idOf(input.value); if (id && id !== lastId) form.requestSubmit(); });
+      // YouTube's player script loads while the page is idle, so it's ready before anyone pastes
+      for (const h of ["https://www.youtube.com", "https://i.ytimg.com", "https://www.google.com", API]) {
+        const l = document.createElement("link"); l.rel = "preconnect"; l.href = h; l.crossOrigin = ""; document.head.appendChild(l); }
+      ("requestIdleCallback" in window ? requestIdleCallback : (f) => setTimeout(f, 1500))(() => loadYT(), { timeout: 3000 });
       form.addEventListener("submit", async (e) => {
         e.preventDefault(); quickShown = false;
-        btn.disabled = true; startProgress();
+        const myRun = ++runN; lastId = idOf(input.value) || lastId;
+        startProgress();
         // instant: YouTube's own player starts in the middle of the episode right now, before the server answers
         const idm = input.value.match(/(?:v=|youtu\.be\/|shorts\/|live\/|embed\/)([A-Za-z0-9_-]{11})/);
         if (idm) { setWords([]); line.innerHTML = ""; startLive({ vid: idm[1], start: null, length: 45 });
@@ -390,10 +424,13 @@
           if (!r.ok) throw new Error(j.error || "Something went wrong.");
           jobId = j.job; window.__previewApi = API;
           for (;;) {
-            await new Promise((res) => setTimeout(res, 1000));
+            await new Promise((res) => setTimeout(res, 400));
+            if (myRun !== runN) return;                            // a newer link took over
             const s = await (await fetch(API + "/api/preview/" + j.job)).json();
+            if (myRun !== runN) return;
             if (s.status === "error") throw new Error(s.error);
             setStage(s.status);
+            if (s.live && s.live.track && live && (s.live.exact ? !live.exact : !live.track)) { live.track = s.live.track; live.exact = !!s.live.exact; }
             if (s.live && s.live.plan && live && !live.plan) live.plan = s.live.plan;   // the framing plan arrives a few seconds in
             if (s.live && live && !live.server && s.status !== "ready") {
               // the server found the exact start and the words: snap to the sentence, captions on
@@ -403,10 +440,14 @@
                 // already playing (the usual case): the jump to the sentence is a cut anyway, so the new aim rides on it.
                 // Hidden for that instant, re-aimed, revealed once the new spot is actually playing: no frame ever shows
                 // in the wrong crop (the stray-frame rule).
-                const lb = $(".live", demo); if (lb) lb.style.opacity = "0";
-                live.x = s.live.x ?? live.x; live.place && live.place(); live.reveal = true;
-                live.player.seekTo(live.start, true);
-                setTimeout(() => { if (live && live.reveal) { live.reveal = false; const b = $(".live", demo); if (b) b.style.opacity = ""; } }, 2500);   // never stay hidden
+                const nx = s.live.x ?? live.x;
+                if (Math.abs(nx - live.x) < 0.02) live.player.seekTo(live.start, true);   // same aim: just jump, nothing to hide
+                else {
+                  const lb = $(".live .frame16", demo); if (lb) lb.style.opacity = "0";
+                  live.x = nx; live.place && live.place(); live.reveal = true;
+                  live.player.seekTo(live.start, true);
+                }
+                setTimeout(() => { if (live && live.reveal) { live.reveal = false; const b = $(".live .frame16", demo); if (b) b.style.opacity = ""; } }, 2500);   // never stay hidden
               }
               setWords(s.live.words); line.innerHTML = "";
               say("Playing it live. Flip through the styles while we frame it vertical…");
@@ -426,6 +467,7 @@
             }
           }
         } catch (err) {
+          if (myRun !== runN) return;
           clearInterval(quipT); cancelAnimationFrame(raf); bar.hidden = true;
           // a network failure (server down, offline) surfaces as a bare TypeError: say what it means instead
           const offline = err instanceof TypeError || /failed to fetch|load failed|networkerror/i.test(err.message);
