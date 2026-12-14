@@ -24,21 +24,17 @@
     <aside class="fm-side">
       <p class="eyebrow">Contact</p>
       <h1>Say <em>hello.</em></h1>
-      <p class="lede">Early access, a question, media or podcast production, or something about your data. Pick what it's about and we'll only ask what we need.</p>
-      <ol class="fm-next">
-        <li><b>A real person reads it</b><span>Not a bot, not a ticket queue.</span></li>
-        <li><b>Reply within a day</b><span>Usually sooner on weekdays.</span></li>
-      </ol>
+      <p class="lede">Got any questions for us, or want to get in early? Media production, podcast production, something about your data, or you just got something you need to get off your chest… let us know.</p>
     </aside>
 
-    <form class="fm-card" data-form data-endpoint="" novalidate>
+    <form class="fm-card" data-form data-endpoint="https://contact-relay.podcatcher-fm.workers.dev" novalidate>
       <fieldset class="q" data-path="all"><legend>What's it about?</legend>
         <div class="topics">
-          <label class="topic"><input type="radio" name="topic" value="early"><span><b>Get early access</b><i>Use Podcatcher for your show</i></span></label>
-          <label class="topic"><input type="radio" name="topic" value="general" checked><span><b>A question</b><i>About Podcatcher or anything else</i></span></label>
-          <label class="topic"><input type="radio" name="topic" value="production"><span><b>Media production</b><i>Brand films, events, interviews, content</i></span></label>
+          <label class="topic"><input type="radio" name="topic" value="early" checked><span><b>Get early access</b><i>Use Podcatcher for your show</i></span></label>
           <label class="topic"><input type="radio" name="topic" value="podcast"><span><b>Podcast production</b><i>We record and produce your show</i></span></label>
+          <label class="topic"><input type="radio" name="topic" value="production"><span><b>Media production</b><i>Social videos, events, brand stories</i></span></label>
           <label class="topic"><input type="radio" name="topic" value="privacy"><span><b>Privacy or my data</b><i>See, fix or delete your data</i></span></label>
+          <label class="topic"><input type="radio" name="topic" value="general"><span><b>A question</b><i>About Podcatcher or anything else</i></span></label>
         </div>
       </fieldset>
 
@@ -47,29 +43,36 @@
         <label class="q f" data-path="all"><span>Email</span><input name="email" type="email" autocomplete="email" required></label>
       </div>
 
-      <!-- early access -->
+      <!-- 1. early access -->
       <fieldset class="q" data-path="early"><legend>Which sounds like you?</legend><div class="chips one">
         <label><input type="radio" name="who_early" value="I make a podcast"><span>I make a podcast</span></label>
         <label><input type="radio" name="who_early" value="I make podcasts for others"><span>I make podcasts for others</span></label></div></fieldset>
+      <fieldset class="q" data-path="early"><legend>Do you have a show yet?</legend><div class="chips one">
+        <label><input type="radio" name="has_show" value="Yes"><span>Yes</span></label>
+        <label><input type="radio" name="has_show" value="Not yet"><span>Not yet</span></label></div></fieldset>
       <div class="row2">
         <label class="q f" data-path="early"><span>Show or company</span><input name="show"></label>
-        <label class="q f" data-path="early"><span>Link to it <small>YouTube, Spotify, Apple or a site</small></span><input name="show_link" type="url" placeholder="https://"></label>
+        <label class="q f" data-path="early"><span>Podcast host <small>Where your RSS feed lives</small></span>
+          <select name="host"><option value="">Choose one</option><option>Spotify for Creators</option><option>Buzzsprout</option><option>Libsyn</option><option>Podbean</option><option>Transistor</option><option>Captivate</option><option>RSS.com</option><option>Riverside</option><option>Flightcast</option><option>Other</option><option>None yet</option></select></label>
       </div>
+      <div class="row2">
+        <label class="q f" data-path="early"><span>RSS feed link <small>Optional</small></span><input name="rss" type="url" placeholder="https://"></label>
+        <label class="q f" data-path="early"><span>Spotify or Apple link <small>Optional</small></span><input name="listen_link" type="url" placeholder="https://"></label>
+      </div>
+      <fieldset class="q" data-path="early"><legend>Your social channels <small>Add as many as you like</small></legend>
+        <div class="links" data-links="socials">
+          <input name="socials" type="url" placeholder="https://instagram.com/yourshow">
+        </div>
+        <button type="button" class="add-link" data-add="socials">+ Add another</button>
+      </fieldset>
       <fieldset class="q" data-path="early"><legend>How often do you release?</legend><div class="chips one">
         <label><input type="radio" name="cadence" value="Weekly or more"><span>Weekly or more</span></label>
         <label><input type="radio" name="cadence" value="Every two weeks"><span>Every two weeks</span></label>
         <label><input type="radio" name="cadence" value="Monthly"><span>Monthly</span></label>
         <label><input type="radio" name="cadence" value="Not launched yet"><span>Not launched yet</span></label></div></fieldset>
 
-      <!-- media + podcast production -->
+      <!-- 2. podcast production / 3. media production -->
       <label class="q f" data-path="production podcast"><span>Company or organisation <small>Optional</small></span><input name="company" autocomplete="organization"></label>
-      <fieldset class="q" data-path="production"><legend>What do you need? <small>Pick all that apply</small></legend><div class="chips">
-        <label><input type="checkbox" name="need" value="Brand film"><span>Brand film</span></label>
-        <label><input type="checkbox" name="need" value="Commercial"><span>Commercial</span></label>
-        <label><input type="checkbox" name="need" value="Event coverage"><span>Event coverage</span></label>
-        <label><input type="checkbox" name="need" value="Interviews or testimonials"><span>Interviews or testimonials</span></label>
-        <label><input type="checkbox" name="need" value="Social content"><span>Social content</span></label>
-        <label><input type="checkbox" name="need" value="Photography"><span>Photography</span></label></div></fieldset>
       <fieldset class="q" data-path="podcast"><legend>Where's the show at?</legend><div class="chips one">
         <label><input type="radio" name="stage" value="Starting a new show"><span>Starting a new show</span></label>
         <label><input type="radio" name="stage" value="Existing show"><span>Existing show</span></label></div></fieldset>
@@ -84,7 +87,13 @@
         <label><input type="checkbox" name="pneed" value="Clips and shorts"><span>Clips and shorts</span></label>
         <label><input type="checkbox" name="pneed" value="Thumbnails and titles"><span>Thumbnails and titles</span></label>
         <label><input type="checkbox" name="pneed" value="Distribution"><span>Distribution</span></label>
-        <label><input type="checkbox" name="pneed" value="The whole thing"><span>The whole thing</span></label></div></fieldset>
+        <label><input type="checkbox" name="pneed" value="The whole enchilada"><span>The whole enchilada</span></label></div></fieldset>
+      <fieldset class="q" data-path="production"><legend>What kind of production? <small>Pick all that apply</small></legend><div class="chips">
+        <label><input type="checkbox" name="need" value="Social media videos"><span>Social media videos</span></label>
+        <label><input type="checkbox" name="need" value="Event coverage"><span>Event coverage</span></label>
+        <label><input type="checkbox" name="need" value="Brand storytelling"><span>Brand storytelling</span></label>
+        <label><input type="checkbox" name="need" value="Podcast recording"><span>Podcast recording</span></label>
+        <label><input type="checkbox" name="need" value="Something else"><span>Something else</span></label></div></fieldset>
       <div class="row2">
         <label class="q f" data-path="production"><span>Date, if you have one</span><input name="date" placeholder="e.g. March 14 or Q2"></label>
         <label class="q f" data-path="production"><span>Where?</span><input name="location" placeholder="City or venue"></label>
@@ -94,7 +103,7 @@
       <label class="q f" data-path="production podcast"><span>Budget</span>
         <select name="budget"><option value="">Choose a range</option><option>Under $2,500</option><option>$2,500 to $5,000</option><option>$5,000 to $15,000</option><option>$15,000 to $50,000</option><option>$50,000+</option><option>Not sure yet</option></select></label>
 
-      <!-- privacy: the route the privacy policy promises -->
+      <!-- 4. privacy: the route the privacy policy promises -->
       <fieldset class="q" data-path="privacy"><legend>What would you like to do?</legend><div class="chips one">
         <label><input type="radio" name="request" value="See my data"><span>See my data</span></label>
         <label><input type="radio" name="request" value="Correct my data"><span>Correct my data</span></label>
@@ -108,10 +117,16 @@
         <label><input type="radio" name="who" value="I appeared on a show"><span>I appeared on a show</span></label>
         <label><input type="radio" name="who" value="I listen or watch"><span>I listen or watch</span></label>
         <label><input type="radio" name="who" value="Acting for someone else"><span>Acting for someone else</span></label></div></fieldset>
-      <label class="q f" data-path="privacy"><span>Show, episode or link it's about <small>Helps us find it</small></span><input name="about"></label>
+      <fieldset class="q" data-path="privacy"><legend>Links it's about <small>Shows, episodes or clips. Add as many as you need</small></legend>
+        <div class="links" data-links="about_links">
+          <input name="about_links" type="url" placeholder="https://">
+        </div>
+        <button type="button" class="add-link" data-add="about_links">+ Add another</button>
+      </fieldset>
+      <label class="q consent" data-path="privacy"><input type="checkbox" name="confirm" value="yes"><span>I'm the person this request is about, or I'm authorised to act for them.</span></label>
 
       <label class="q f" data-path="all"><span data-msg-label>Message</span><textarea name="message" rows="5"></textarea></label>
-      <p class="fm-fine" data-path="privacy">We'll confirm it's you by email before acting, and reply within 30 days. More in our <a href="/privacy">privacy policy</a>.</p>
+      <p class="fm-fine" data-path="privacy">We'll confirm it's you by email before acting, and get back to you soon. More in our <a href="/privacy">privacy policy</a>.</p>
 
       <input type="text" name="company_site" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
       <div class="fm-nav"><button class="btn w full" type="submit" data-send>Send</button></div>
@@ -120,7 +135,7 @@
       <div class="fm-done" data-done hidden>
         <span class="tick" aria-hidden="true"></span>
         <h2>Got it.</h2>
-        <p data-done-text>We'll reply within a day.</p>
+        <p data-done-text>We'll get back to you soon.</p>
       </div>
     </form>
   </div>
