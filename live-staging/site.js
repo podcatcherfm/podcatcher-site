@@ -177,7 +177,9 @@
       actx.resume();
     };
     const syncMusic = () => {                       // music plays only while it's switched on AND the clip has sound
-      const want = musicOn && audible() && selected() && (live ? true : (!v.paused && v.readyState >= 3));
+      // music follows the visitor's own choices only (music switch, Sound/Mute, on screen): never a swap, a reload,
+      // a buffering pause or a muted YouTube player. Swapping clips must sound like nothing happened.
+      const want = musicOn && wantSound && unlocked && inView && selected();
       if (want) { ensureAudio(); const src = selected().dataset.src;
                   if (!music.src.endsWith(src)) { music.src = src; music.currentTime = 0; }
                   music.play().catch(() => {}); lastGain = -1; }
@@ -229,7 +231,6 @@
       syncMusic();
     });
     // the music follows the picture: it stops while the clip is paused or buffering and comes back when it moves
-    ["pause", "waiting", "stalled"].forEach((ev) => v.addEventListener(ev, () => music.pause()));
     v.addEventListener("playing", () => syncMusic());
     // another clip on the page took the sound: the demo goes quiet and its music stops
     document.addEventListener("pc:othersound", () => { wantSound = false; voiceOff(); syncMusic(); });
@@ -278,7 +279,8 @@
         videoId: L.vid, width: "100%", height: "100%",
         playerVars: { autoplay: 1, mute: 1, cc_load_policy: 0, controls: 0, rel: 0, playsinline: 1, iv_load_policy: 3, disablekb: 1, fs: 0,
                       ...(L.start != null ? { start: Math.floor(L.start) } : {}), origin: location.origin },
-        events: { onReady: (e) => { e.target.mute(); try { e.target.unloadModule("captions"); e.target.unloadModule("cc"); } catch (_) {}
+        events: { onReady: (e) => { const vv = $("#vol-voice"); if (vv) e.target.setVolume(+vv.value);
+                                    if (wantSound && unlocked) e.target.unMute(); else e.target.mute(); label(wantSound && unlocked); try { e.target.unloadModule("captions"); e.target.unloadModule("cc"); } catch (_) {}
                                     if (live.start == null) {          // before the server answers: jump to the middle (the server's own rule)
                                       const d = e.target.getDuration() || 0;
                                       live.start = d > 240 ? Math.min(Math.max(d * 0.45, 180), d * 0.9 - 60) : Math.max(0, (d - 45) / 2);
@@ -342,15 +344,38 @@
       const endProgress = () => { stage = "ready"; fill.style.transform = "scaleX(1)"; clearInterval(quipT); setTimeout(() => { bar.hidden = true; }, 700); };
       // swap the playing clip for a new file: same moment, same sound state, so it feels like nothing happened
       let quickShown = false;
+      // The old picture holds (YouTube's player keeps playing, or a still of the last frame) until the new file is
+      // loaded, sought to the same moment and drawing; then it switches in one frame. No stale or wrong frame ever
+      // shows, and the voice and music never drop out.
+      let swapN = 0;
       const swapTo = (url, ws, sh) => {
-        const wasAudible = audible(), at = live && live.ready ? Math.max(0, clock()) : (v.src && !v.paused ? v.currentTime : 0);
-        stopLive();
-        v.pause(); delete demo.dataset.demo; v.src = url; v.poster = ""; v.load(); setWords(ws); line.innerHTML = ""; shotsNow = sh || null;
-        v.muted = !wasAudible;
-        v.addEventListener("loadedmetadata", () => { if (at && at < v.duration - 1) v.currentTime = at; }, { once: true });
-        v.play().catch(() => {});
-        label(wasAudible);
-        syncMusic();
+        const n = ++swapN, want = wantSound && unlocked, fromLive = !!(live && live.ready), t0 = performance.now();
+        const at0 = fromLive ? Math.max(0, clock()) : (v.src && !v.paused ? v.currentTime : 0);
+        let hold = null;
+        if (!fromLive && v.videoWidth) {                       // a still of the current frame covers the reload
+          hold = document.createElement("canvas"); hold.width = v.videoWidth; hold.height = v.videoHeight;
+          try { hold.getContext("2d").drawImage(v, 0, 0); } catch (_) {}
+          Object.assign(hold.style, { position: "absolute", inset: "0", width: "100%", height: "100%", objectFit: "cover", zIndex: "1", pointerEvents: "none" });
+          $(".swap-hold", demo)?.remove(); hold.className = "swap-hold"; v.after(hold);
+        }
+        v.pause(); v.muted = true; delete demo.dataset.demo; v.src = url; v.poster = ""; v.load();
+        let done = false;
+        const show = () => {
+          if (done || n !== swapN) return; done = true;
+          stopLive(); hold && hold.remove();
+          setWords(ws); line.innerHTML = ""; shotsNow = sh || null;
+          v.muted = !want; label(want);
+          v.play().catch(() => { if (!v.muted) { v.muted = true; label(false); v.play().catch(() => {}); } });
+          syncMusic();
+        };
+        const ready = () => { if (v.requestVideoFrameCallback) v.requestVideoFrameCallback(() => show()); setTimeout(show, 250); };   // frame callback, or a quarter-second at most
+        v.addEventListener("loadedmetadata", () => {
+          if (n !== swapN) return;
+          const at = at0 ? at0 + (performance.now() - t0) / 1000 : 0;      // the moment playing NOW, not when we started
+          if (at && at < v.duration - 1) { v.addEventListener("seeked", ready, { once: true }); v.currentTime = at; }
+          else v.addEventListener("loadeddata", ready, { once: true }), v.readyState >= 2 && ready();
+        }, { once: true });
+        setTimeout(show, 4000);                                // never hold forever on a slow connection
       };
       form.addEventListener("submit", async (e) => {
         e.preventDefault(); quickShown = false;
@@ -410,7 +435,7 @@
         btn.disabled = false;
       });
       reset.addEventListener("click", () => {
-        const wasAudible = audible();
+        const wasAudible = wantSound && unlocked;
         stopLive(); v.pause(); v.muted = !wasAudible; loadDemo(demoNow, true);
         badge.textContent = styleName; demo.classList.remove("yours"); reset.hidden = true; say(""); syncMusic();
       });
