@@ -76,8 +76,9 @@
 
 
 @media (max-width: 900px) { .fm-in { grid-template-columns: minmax(0, 1fr); } .fm-side { position: static; } .topics { grid-template-columns: 1fr 1fr; } }
-@media (max-width: 560px) { .paths, .row2 { grid-template-columns: minmax(0, 1fr); } .topics { grid-template-columns: minmax(0, 1fr); } .fm-page .nav { background: rgba(0,0,0,.72); backdrop-filter: saturate(1.4) blur(14px); -webkit-backdrop-filter: saturate(1.4) blur(14px); border-bottom: 1px solid var(--line-d); }
+@media (max-width: 560px) { .paths, .row2 { grid-template-columns: minmax(0, 1fr); } .topics { grid-template-columns: minmax(0, 1fr); } }
 /* repeatable link lists ("+ Add another") */
 .links { display: grid; gap: 8px; }
 .add-link { justify-self: start; margin-top: 10px; padding: 8px 14px; border-radius: 99px; border: 1px dashed var(--line-d2); color: #c4c4ca; font-size: 14px; transition: border-color .2s, color .2s; }
 .add-link:hover { border-color: #fff; color: #fff; }
+.q.consent.off { display: none !important; }   /* only on privacy requests: beats the forced flex above */

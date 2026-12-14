@@ -11,12 +11,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/chrome.css">
 </head>
 <body class="doc-page">
 
-<header class="nav scrolled"><div class="wrap">
+<header class="nav"><div class="wrap">
   <a class="logo" href="/" aria-label="Podcatcher home"><img src="/logo.png" alt="Podcatcher" width="700" height="320"></a>
-  <div class="right"><a class="btn o" href="/contact">Contact</a></div>
+  <div class="right"><a class="btn o" href="/contact">Contact</a><a class="btn w" href="/contact?topic=early">Get early access</a></div>
 </div></header>
 
 <section class="doc-hero"><div class="wrap">
@@ -278,7 +279,7 @@
 <footer class="foot"><div class="wrap row">
   <img src="/logo.png" alt="Podcatcher" width="700" height="320">
   <nav aria-label="Footer"><a href="/contact">Contact</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></nav>
-  <div class="social"><a href="https://www.instagram.com/podcatcher.fm/" aria-label="Podcatcher on Instagram" rel="me noopener" target="_blank"><img src="/social-instagram.png" alt="" width="28" height="28"></a><a href="https://www.tiktok.com/@podcatcher.fm" aria-label="Podcatcher on TikTok" rel="me noopener" target="_blank"><img src="/social-tiktok.png" alt="" width="28" height="28"></a><a href="https://www.youtube.com/@podcatcher" aria-label="Podcatcher on YouTube" rel="me noopener" target="_blank"><img src="/social-youtube.png" alt="" width="28" height="28"></a><a href="https://www.linkedin.com/company/podcatcher/" aria-label="Podcatcher on LinkedIn" rel="me noopener" target="_blank"><img src="/social-linkedin.png" alt="" width="28" height="28"></a><a href="https://www.facebook.com/people/Podcatcher/61577664298441/" aria-label="Podcatcher on Facebook" rel="me noopener" target="_blank"><img src="/social-facebook.png" alt="" width="28" height="28"></a></div>
+  <div class="social"><a href="https://www.instagram.com/podcatcher.fm/" aria-label="Podcatcher on Instagram" rel="me noopener" target="_blank"><img src="/media/social/instagram.png" alt="" width="28" height="28"></a><a href="https://www.tiktok.com/@podcatcher.fm" aria-label="Podcatcher on TikTok" rel="me noopener" target="_blank"><img src="/media/social/tiktok.png" alt="" width="28" height="28"></a><a href="https://www.youtube.com/@podcatcher" aria-label="Podcatcher on YouTube" rel="me noopener" target="_blank"><img src="/media/social/youtube.png" alt="" width="28" height="28"></a><a href="https://www.linkedin.com/company/podcatcher/" aria-label="Podcatcher on LinkedIn" rel="me noopener" target="_blank"><img src="/media/social/linkedin.png" alt="" width="28" height="28"></a><a href="https://www.facebook.com/people/Podcatcher/61577664298441/" aria-label="Podcatcher on Facebook" rel="me noopener" target="_blank"><img src="/media/social/facebook.png" alt="" width="28" height="28"></a></div>
 </div><div class="wrap legal"><span>© 2026 Podcatcher · Austin, Texas</span></div></footer>
 <script>
 // contents list follows the section you're reading
@@ -287,5 +288,6 @@
     { rootMargin: "-20% 0px -70% 0px" });
   document.querySelectorAll(".doc-body section[id]").forEach((s) => io.observe(s)); })();
 </script>
+<script src="/chrome.js" defer></script>
 </body>
 </html>
