@@ -1,0 +1,533 @@
+// podcatcher.fm homepage. Motion with GSAP + ScrollTrigger (self-hosted); everything still works without it.
+(() => {
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+
+  // captions on hero videos that carry them (data-caps): word-timed, grouped into short lines, drawn while it plays
+  $$(".capf").forEach((box) => {
+    const v = $("video", box), line = $(".line", box); let groups = [], words = [], cur = -1;
+    fetch(box.dataset.caps).then((r) => r.json()).then((j) => {
+      words = j.words || j; let g = null;
+      words.forEach((x, i) => {
+        const gap = g ? x.t - words[i - 1].e : 0, len = g ? g.text.length + x.w.length : 0;
+        if (!g || gap > 0.45 || len > 18 || /[.?!,]$/.test(words[i - 1].w)) { g = { i0: i, i1: i, t: x.t, text: x.w }; groups.push(g); }
+        else { g.i1 = i; g.text += " " + x.w; }
+      });
+      groups.forEach((g, k) => g.end = k < groups.length - 1 ? groups[k + 1].t : words[g.i1].e + 0.6);
+      const tick = () => {
+        const t = v.currentTime, k = groups.findIndex((g) => t >= g.t - 0.05 && t < g.end);
+        if (k !== cur) { cur = k; const g = groups[k];
+          line.innerHTML = g ? words.slice(g.i0, g.i1 + 1).map((x, n) => '<w data-i="' + (g.i0 + n) + '">' + x.w.replace(/[<>&"]/g, "") + "</w>").join(" ") : ""; }
+        $$("w", line).forEach((el) => el.classList.toggle("seen", t >= words[+el.dataset.i].t - 0.03));
+        if (!v.paused) requestAnimationFrame(tick);
+      };
+      v.addEventListener("play", () => requestAnimationFrame(tick));
+      if (!v.paused) requestAnimationFrame(tick);
+    }).catch(() => {});
+  });
+
+  // nav turns solid once you scroll
+  const nav = $(".nav"); const onScroll = () => nav.classList.toggle("scrolled", scrollY > 8);
+  addEventListener("scroll", onScroll, { passive: true }); onScroll();
+
+  // videos: play only while on screen; one with sound at a time
+  const vio = new IntersectionObserver((es) => es.forEach((e) => {
+    const v = e.target; if (e.isIntersecting && (!still || v.dataset.user)) v.play().catch(() => {}); else v.pause();
+  }), { threshold: 0.25 });
+  $$("video[data-auto]").forEach((v) => { v.muted = true; vio.observe(v); });
+  $$(".snd").forEach((b) => b.addEventListener("click", () => {
+    if (b.closest(".demo")) return;                           // the try-it demo has its own sound handling
+    document.dispatchEvent(new Event("pc:othersound"));       // another clip takes the sound: the demo (and its music) steps back
+    const v = b.parentElement.querySelector("video"), on = v.muted;
+    $$(".snd").forEach((x) => { x.setAttribute("aria-pressed", "false"); x.textContent = "Sound"; x.parentElement.querySelector("video").muted = true; });
+    if (on) { v.muted = false; v.dataset.user = "1"; v.currentTime = 0; b.setAttribute("aria-pressed", "true"); b.textContent = "Mute";
+      const r = v.getBoundingClientRect(); if (r.bottom > 0 && r.top < innerHeight) v.play().catch(() => {}); }   // never start a clip that isn't on screen
+  }));
+
+  // the window works like the app: tabs, title suggestions, approve all
+  $$(".tabs button").forEach((t) => t.addEventListener("click", () => {
+    $$(".tabs button").forEach((x) => x.setAttribute("aria-selected", String(x === t)));
+    $$(".win .pane").forEach((p) => p.hidden = p.dataset.pane !== t.dataset.pane);
+  }));
+  $$(".sugg button").forEach((b) => b.addEventListener("click", () => {
+    const inp = $("#title-inp"), old = inp.textContent; inp.textContent = b.textContent; b.textContent = old;
+    inp.classList.add("flash"); setTimeout(() => inp.classList.remove("flash"), 500);
+  }));
+  const ap = $(".approve");
+  if (ap) ap.addEventListener("click", () => {
+    if (ap.classList.contains("done")) return;
+    ap.classList.add("done"); ap.textContent = "Approved · 5 posts scheduled";
+    $$(".tile .cap span[data-s]").forEach((s, i) => setTimeout(() => { s.textContent = s.dataset.s; s.classList.add("sched"); }, still ? 0 : 120 * i));
+  });
+
+  // live captions: real word timings (large-v3, edges checked on the waveform), any style, switchable while it plays.
+  // With a preview server configured, visitors can paste their own YouTube link and see THEIR show in every style.
+  const demo = $(".demo");
+  if (demo) {
+    const v = $("video", demo), line = $(".line", demo), badge = $(".badge", demo);
+    let words = [], groups = [], cur = -2, styleName = "Minimal", emph = {};
+    const STOP = new Set("the a an and or but so of to in on at for with from by as is are was were be been being it its it's this that these those there their they them then than i i'm i've you you're your we we're our he she his her him me my do does did doing have has had having not no yes just really very like about into out up down over more most some any all can could would should will what when where which who how why because if also get got go going know think thing things kind sort well yeah okay oh um uh actually basically".split());
+    const POWER = new Set("huge massive never always every everything nothing everyone nobody free money million millions billion thousand best worst biggest secret mistake mistakes fear love hate crazy insane wrong right truth lie lies problem problems fail failure win winning lost lose broke rich dead death kill killed war power control change changed forever impossible first last only number growth".split());
+    const hzPick = (w) => {
+      emph = {}; let lastG = -9, n = 0;
+      groups.forEach((g, gi) => {
+        let best = -1, score = 0;
+        for (let i = g.i0; i <= g.i1; i++) {
+          const raw = w[i].w, t = raw.toLowerCase().replace(/[^a-z0-9'$%]/g, "");
+          let s = 0;
+          // names and brands mid-sentence count; plain long words only when they're really long
+          const proper = i > g.i0 && /^[A-Z][a-z]/.test(raw) && !/^I('|$)/.test(raw);
+          if (/[0-9$%]/.test(t) || POWER.has(t)) s = 3; else if (STOP.has(t)) s = 0; else if (proper) s = 2; else if (t.length >= 9) s = 1;
+          if (s > score) { score = s; best = i; }
+        }
+        // power words and numbers always land; plain long words only every few lines, so colour means something
+        if (best >= 0 && (score >= 2 || gi - lastG >= 3)) { emph[best] = n++ % 2 ? "hg" : "hy"; lastG = gi; }
+      });
+    };
+    let clock = () => v.currentTime, live = null, shotsNow = null;      // live = { player, start, length } while YouTube plays
+    const setWords = (w) => {
+      const hz = demo.dataset.s === "hormozi", maxLen = hz ? 13 : 18, maxN = hz ? 3 : 99;
+      words = w; groups = []; cur = -2; let g = null;
+      w.forEach((x, i) => {
+        const gap = g ? x.t - w[i - 1].e : 0, len = g ? g.text.length + x.w.length : 0;
+        if (!g || gap > 0.45 || len > maxLen || i - g.i0 >= maxN || /[.?!,]$/.test(w[i - 1].w)) { g = { i0: i, i1: i, t: x.t, text: x.w }; groups.push(g); }
+        else { g.i1 = i; g.text += " " + x.w; }
+      });
+      groups.forEach((g, k) => g.end = k < groups.length - 1 ? groups[k + 1].t : words[g.i1].e + 0.6);
+      if (hz) hzPick(w); else emph = {};
+    };
+    // the example clip: one of a few real shows, picked at random on every load, each with its own default caption
+    // style. ?demo=<id> forces one (for reviewing them). The style and track a visitor picks carry over to their own clip.
+    const DEMOS = [
+      { id: "robbins", name: "Mel Robbins", s: "mini" },
+      { id: "cuban", name: "Mark Cuban", s: "hormozi" },
+      { id: "williamson", name: "Chris Williamson", s: "edit" },
+      { id: "mcconaughey", name: "Matthew McConaughey", s: "diff" },
+      { id: "oshea", name: "O'Shea Jackson Jr.", s: "karaoke" },
+    ];
+    const want = new URLSearchParams(location.search).get("demo");
+    const demoNow = DEMOS.find((d) => d.id === want) || DEMOS[Math.floor(Math.random() * DEMOS.length)];
+    const setStyle = (st) => {
+      const b = $(".seg:not(.tracks) button[data-s='" + st + "']"); if (!b) return;
+      $$(".seg:not(.tracks) button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+      demo.dataset.s = st; styleName = b.dataset.label; badge.textContent = styleName;
+    };
+    const loadDemo = (d, play) => {
+      demo.dataset.demo = d.id; v.poster = "/media/demos/" + d.id + ".jpg"; v.src = "/media/demos/" + d.id + ".mp4";
+      v.setAttribute("aria-label", d.name + ", captioned live in the selected style");
+      if (play) { v.load(); v.play().catch(() => {}); }
+      fetch("/media/demos/" + d.id + ".json").then((r) => r.json()).then((j) => { setWords(j.words || j); shotsNow = j.shots && j.shots.length ? j.shots : null; });
+    };
+    setStyle(demoNow.s);
+    loadDemo(demoNow);
+    const clean = (s) => s.replace(/[<>&"]/g, "");
+    const draw = (k) => {
+      cur = k; const g = groups[k];
+      if (!g) { line.innerHTML = ""; return; }
+      const ws = words.slice(g.i0, g.i1 + 1); let key = 0;
+      ws.forEach((x, n) => { if (x.w.replace(/[^A-Za-z0-9]/g, "").length > ws[key].w.replace(/[^A-Za-z0-9]/g, "").length) key = n; });
+      const inner = ws.map((x, n) => { const c = [n === key ? "k" : "", emph[g.i0 + n] || ""].join(" ").trim();
+        return `<w data-i="${g.i0 + n}"${c ? ` class="${c}"` : ""}>${clean(x.w)}</w>`; }).join(" ");
+      line.innerHTML = inner;
+    };
+    const tick = () => {
+      if (groups.length) {
+        const t = clock(), k = groups.findIndex((g) => t >= g.t - 0.05 && t < g.end);
+        if (k !== cur) draw(k);
+        $$("w", line).forEach((el) => { const x = words[+el.dataset.i]; if (!x) return; const on = t >= x.t - 0.03; el.classList.toggle("seen", on); el.classList.toggle("on", on && t < x.e + 0.06); });
+      }
+      if (live && live.ready && clock() > live.length) live.player.seekTo(live.start, true);   // loop the window
+
+      { // split-screen shots: captions sit on the seam between the two people
+        const plan = live ? null : shotsNow, t = clock();
+        const seg = plan && plan.find((p) => t >= p.a && t < p.b);
+        demo.classList.toggle("seam", !!(seg && seg.mode === "split"));
+      }
+      if (mg) {
+        const t = clock(), speaking = words.some((x) => t >= x.t - 0.08 && t < x.e + 0.2);
+        const target = (musicOn ? musicVol : 0) * (speaking ? 0.3 : 1);
+        if (Math.abs(target - lastGain) > 0.005) { mg.gain.setTargetAtTime(target, actx.currentTime, speaking ? 0.06 : 0.25); lastGain = target; }
+      }
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+
+    // taste signal: the choices a visitor makes on their own show go back to the engine's notes
+    let jobId = null;
+    const tell = (kind, value) => { const id = jobId || (demo.dataset.demo ? "demo:" + demo.dataset.demo : ""); if (!id) return; const api = (window.__previewApi || "");
+      if (api) fetch(api + "/api/event", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ job: id, kind, value }) }).catch(() => {}); };
+    // MUSIC: a bed under the clip, any track, its own volume, ducked under the voice using the word timings
+    const music = new Audio(); music.loop = true; music.preload = "none";
+    let actx = null, mg = null, musicOn = true, musicVol = 0.6, lastGain = -1;     // music is ON by default
+    const rail = $(".rail"), sw = $(".mix .switch");
+    // a fresh, random order of every track on every load
+    const cards = $$(".rail .tcard");
+    for (let i = cards.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [cards[i], cards[j]] = [cards[j], cards[i]]; }
+    cards.forEach((c, i) => { rail.appendChild(c); c.setAttribute("aria-selected", String(i === 0)); });
+    const selected = () => $(".rail .tcard[aria-selected=true]");
+    const audible = () => (live && live.ready ? !live.player.isMuted() : !v.muted);
+    const ensureAudio = () => {
+      if (!actx) { actx = new (window.AudioContext || window.webkitAudioContext)(); mg = actx.createGain(); mg.gain.value = 0;
+                   actx.createMediaElementSource(music).connect(mg).connect(actx.destination); }
+      actx.resume();
+    };
+    const syncMusic = () => {                       // music plays only while it's switched on AND the clip has sound
+      const want = musicOn && audible() && selected() && (live ? true : (!v.paused && v.readyState >= 3));
+      if (want) { ensureAudio(); const src = selected().dataset.src;
+                  if (!music.src.endsWith(src)) { music.src = src; music.currentTime = 0; }
+                  music.play().catch(() => {}); lastGain = -1; }
+      else music.pause();
+    };
+    // iPhones silence Web Audio (the music bed) when the ring switch is on, but not the video: ask for playback audio instead
+    try { if (navigator.audioSession) navigator.audioSession.type = "playback"; } catch (_) {}
+    const sndBtn = $(".snd", demo);
+    const label = (on) => { sndBtn.setAttribute("aria-pressed", String(on)); sndBtn.textContent = on ? "Mute" : (unlocked ? "Sound" : "Tap for sound");
+                            sndBtn.classList.toggle("nudge", !on && !unlocked); };
+    let wantSound = true, unlocked = false, inView = false;       // sound is ON by default; browsers only allow it after a first tap
+    setTimeout(() => label(!v.muted), 0);
+    const muteOthers = () => $$("video").forEach((o) => { if (o !== v && !o.muted) { o.muted = true; const ob = o.parentElement.querySelector(".snd"); if (ob) { ob.setAttribute("aria-pressed", "false"); ob.textContent = "Sound"; } } });
+    const voiceOn = () => { muteOthers();
+                            if (live) { if (live.ready) { live.player.unMute(); label(true); } return; }   // their clip is showing: never wake the example
+                            // pause, unmute, play: the browser either allows sound or rejects play(); never a frozen frame
+                            const wasPlaying = !v.paused; v.pause(); v.muted = false; label(true);
+                            v.play().then(() => syncMusic()).catch(() => { v.muted = true; label(false); if (wasPlaying || inView) v.play().catch(() => {}); syncMusic(); }); };
+    const voiceOff = () => { if (live && live.ready) live.player.mute(); else v.muted = true; label(false); };
+    // outside a tap some browsers pause a video that gets unmuted: fall back to muted playback rather than a frozen clip
+    const tryVoice = () => voiceOn();
+    const setSwitch = (on) => { musicOn = on; sw.setAttribute("aria-checked", String(on)); demo.closest("section").classList.toggle("music-off", !on); syncMusic(); };
+    sw.addEventListener("click", () => { ensureAudio(); const on = !musicOn; if (on && !audible()) { wantSound = true; voiceOn(); } setSwitch(on); });
+    cards.forEach((b) => b.addEventListener("click", () => {
+      cards.forEach((x) => x.setAttribute("aria-selected", String(x === b)));
+      b.scrollIntoView({ behavior: still ? "auto" : "smooth", block: "nearest", inline: "nearest" });
+      ensureAudio(); music.src = b.dataset.src; music.currentTime = 0;
+      tell("track", (b.querySelector("b") || b).textContent);
+      wantSound = true; voiceOn(); setSwitch(true);   // picking a track means "play it": sound on, music on
+    }));
+    // arrows for mouse users; trackpads and touch just swipe the rail sideways
+    $$(".rail-nav").forEach((n) => n.addEventListener("click", () => rail.scrollBy({ left: (n.classList.contains("next") ? 1 : -1) * rail.clientWidth * 0.8, behavior: still ? "auto" : "smooth" })));
+    // edge fades only while it's moving or there's more off-screen on that side; at rest at either end the card shows clean
+    let restT;
+    const navState = () => {
+      const atStart = rail.scrollLeft < 4, atEnd = rail.scrollLeft > rail.scrollWidth - rail.clientWidth - 4;
+      $(".rail-nav.prev").disabled = atStart; $(".rail-nav.next").disabled = atEnd;
+      rail.classList.toggle("fade-l", !atStart); rail.classList.toggle("fade-r", !atEnd);
+      rail.classList.add("moving"); clearTimeout(restT); restT = setTimeout(() => rail.classList.remove("moving"), 220);
+    };
+    rail.addEventListener("scroll", navState, { passive: true }); navState(); rail.classList.remove("moving");
+    $("#vol-music")?.addEventListener("input", (e) => { musicVol = e.target.value / 100; lastGain = -1; });
+    $("#vol-voice")?.addEventListener("input", (e) => { const n = +e.target.value; v.volume = n / 100; if (live && live.ready) live.player.setVolume(n); });
+    // the clip's Sound button mutes the music too; music stops when the demo scrolls away
+    sndBtn.addEventListener("click", () => {
+      if (live && live.ready) return;                         // live mode: handled below with YouTube's player
+      ensureAudio(); unlocked = true;
+      if (v.muted) { wantSound = true; voiceOn(); } else { wantSound = false; voiceOff(); }
+      syncMusic();
+    });
+    // the music follows the picture: it stops while the clip is paused or buffering and comes back when it moves
+    ["pause", "waiting", "stalled"].forEach((ev) => v.addEventListener(ev, () => music.pause()));
+    v.addEventListener("playing", () => syncMusic());
+    // another clip on the page took the sound: the demo goes quiet and its music stops
+    document.addEventListener("pc:othersound", () => { wantSound = false; voiceOff(); syncMusic(); });
+    // the first tap or key press anywhere unlocks audio; if the demo is on screen, its sound comes on by itself
+    const unlock = (e) => {
+      if (unlocked) return; unlocked = true; ensureAudio(); label(audible());
+      if (e.target.closest && e.target.closest(".snd")) return;     // a tap on a Sound button decides for itself
+      if (wantSound && inView && !audible()) { voiceOn(); syncMusic(); }
+    };
+    ["pointerdown", "keydown", "touchstart"].forEach((ev) => addEventListener(ev, unlock, { capture: true, passive: true }));
+    new IntersectionObserver((es) => es.forEach((e) => { if (!e.isIntersecting) music.pause(); else syncMusic(); }), { threshold: 0.3 }).observe(demo);
+
+    // LIVE: YouTube's own player, untouched and unobstructed, inside the 9:16 frame over a blurred thumbnail.
+    // Our captions sit in the space below it. It plays within seconds of pasting; the framed clip replaces it later.
+    let ytApi;
+    const loadYT = () => ytApi || (ytApi = new Promise((res) => {
+      window.onYouTubeIframeAPIReady = () => res(window.YT);
+      const sc = document.createElement("script"); sc.src = "https://www.youtube.com/iframe_api"; document.head.appendChild(sc);
+    }));
+    const stopLive = () => {
+      if (!live) return;
+      try { live.player.destroy(); } catch (_) {}
+      $(".live", demo)?.remove(); demo.classList.remove("live"); live = null; clock = () => v.currentTime;
+    };
+    const startLive = async (L) => {
+      stopLive();
+      const box = document.createElement("div"); box.className = "live";
+      box.innerHTML = `<div class="frame16"><div id="ytp"></div></div>`;
+      demo.appendChild(box); demo.classList.add("live"); v.pause(); v.muted = true;   // the example never plays under a visitor's own clip
+      // full-bleed 9:16: the 16:9 player is sized to the frame's height and slid so the speaker (from the storyboard) sits centre
+      live = { start: L.start, length: L.length || 45, ready: false, x: L.x ?? 0.5, plan: L.plan || null, server: L.start != null };
+      // instant vertical: aim on the speaker's face (from YouTube's preview thumbnails) within a second or two.
+      // Hard rule: this crop NEVER moves with the video. YouTube's player clock is too coarse to move a crop on the
+      // exact frame of a camera cut, and a crop that moves late is a stray frame. It holds still until the
+      // frame-exact vertical clip (quick pass, then 1080p) takes over.
+      const place = () => {
+        const f = $(".frame16", box); if (!f || !live) return;
+        const ch = demo.clientHeight, cw = demo.clientWidth, W = ch * 16 / 9;
+        const left = Math.max(cw - W, Math.min(0, cw / 2 - live.x * W));
+        Object.assign(f.style, { width: W + "px", height: ch + "px", left: left + "px", top: "0px" });
+      };
+      live.place = place;
+      place(); addEventListener("resize", place);
+      const YT = await loadYT();
+      live.player = new YT.Player("ytp", {
+        videoId: L.vid, width: "100%", height: "100%",
+        playerVars: { autoplay: 1, mute: 1, cc_load_policy: 0, controls: 0, rel: 0, playsinline: 1, iv_load_policy: 3, disablekb: 1, fs: 0,
+                      ...(L.start != null ? { start: Math.floor(L.start) } : {}), origin: location.origin },
+        events: { onReady: (e) => { e.target.mute(); try { e.target.unloadModule("captions"); e.target.unloadModule("cc"); } catch (_) {}
+                                    if (live.start == null) {          // before the server answers: jump to the middle (the server's own rule)
+                                      const d = e.target.getDuration() || 0;
+                                      live.start = d > 240 ? Math.min(Math.max(d * 0.45, 180), d * 0.9 - 60) : Math.max(0, (d - 45) / 2);
+                                    }
+                                    e.target.seekTo(live.start, true); e.target.playVideo(); live.ready = true;
+                                    clock = () => (live && live.ready ? live.player.getCurrentTime() - live.start : 0); },
+                  // YouTube re-applies the viewer's own caption setting whenever playback starts: switch it off every time
+                  onStateChange: (e) => { if (e.data === 1 && live && live.reveal) { setTimeout(() => { if (live) { live.reveal = false; const b = $(".live", demo); if (b) b.style.opacity = ""; } }, 220); }
+                                        if (e.data === 1) { try { e.target.unloadModule("captions"); e.target.unloadModule("cc"); e.target.setOption("captions", "track", {}); } catch (_) {} } } },
+      });
+    };
+    const snd = $(".snd", demo);
+    snd.addEventListener("click", () => {
+      if (!live || !live.ready) return;
+      const p = live.player, on = p.isMuted();
+      on ? p.unMute() : p.mute(); wantSound = on;
+      snd.setAttribute("aria-pressed", String(on)); snd.textContent = on ? "Mute" : "Sound"; setTimeout(syncMusic, 0);
+    });
+    new IntersectionObserver((es) => es.forEach((e) => {
+      inView = e.isIntersecting;
+      if (!inView) return v.pause();
+      if (!live) v.play().catch(() => {});                 // while their own clip shows, the hidden example stays stopped
+      if (unlocked && wantSound && !audible()) { tryVoice(); syncMusic(); }
+    }), { threshold: 0.3 }).observe(demo);
+    $$(".seg:not(.tracks) button").forEach((b) => b.addEventListener("click", () => {
+      $$(".seg:not(.tracks) button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+      demo.dataset.s = b.dataset.s; styleName = b.dataset.label; badge.textContent = styleName; setWords(words); draw(groups.findIndex((g) => clock() >= g.t - 0.05 && clock() < g.end));
+      tell("style", b.dataset.label);
+    }));
+
+    // your own show: only switched on when a preview server is configured (?api=… or <meta name="preview-api">)
+    const local = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? "http://localhost:4500" : "";
+    const API = (new URLSearchParams(location.search).get("api") || $('meta[name="preview-api"]')?.content || local).replace(/\/$/, "");
+    window.__previewApi = window.__previewApi || API;   // so style picks on the example clips get noted too
+    const form = $(".yt");
+    if (API && form) {
+      form.hidden = false;
+      const input = $("input", form), btn = $("button", form), status = $(".yt-status", form), reset = $(".yt-reset", form);
+      const say = (t, err) => { status.textContent = t; status.classList.toggle("err", !!err); };
+      // progress: a ring-colour bar that always moves, so nobody thinks they're in for a five-minute wait.
+      // Each server stage owns a slice of the bar; inside a slice it eases toward the end of the slice.
+      const bar = $(".yt-progress", form), fill = $(".yt-progress i", form);
+      const SLICE = { queued: [0, 8], reading: [8, 22], downloading: [22, 78], hearing: [40, 78], cropping: [78, 96], ready: [100, 100] };
+      const QUIPS = ["Finding the good part", "Reading the room", "Skipping the intro", "Hearing every word", "Lining up the cut",
+                     "Finding your guest's good side", "Steadying the shot", "Sweetening the captions", "Finessing", "Tightening it up",
+                     "Making it look expensive", "Almost there"];
+      let pct = 0, stage = "queued", stageT = 0, quipI = 0, raf, quipT;
+      const runBar = () => {
+        const [lo, hi] = SLICE[stage] || [0, 95], t = (performance.now() - stageT) / 1000;
+        const target = lo + (hi - lo) * (1 - Math.exp(-t / 9));        // eases toward the slice end, never stalls dead
+        pct = Math.max(pct, target); fill.style.transform = `scaleX(${pct / 100})`;
+        if (stage !== "ready") raf = requestAnimationFrame(runBar);
+      };
+      const setStage = (s) => { if (s !== stage && SLICE[s]) { stage = s; stageT = performance.now(); } };
+      const startProgress = () => {
+        pct = 0; stage = "queued"; stageT = performance.now(); bar.hidden = false; fill.style.transform = "scaleX(0)";
+        cancelAnimationFrame(raf); raf = requestAnimationFrame(runBar);
+        quipI = Math.floor(Math.random() * 3); say(QUIPS[quipI] + "…");
+        clearInterval(quipT); quipT = setInterval(() => { quipI = (quipI + 1) % QUIPS.length; if (!live) say(QUIPS[quipI] + "…"); }, 1800);
+      };
+      const endProgress = () => { stage = "ready"; fill.style.transform = "scaleX(1)"; clearInterval(quipT); setTimeout(() => { bar.hidden = true; }, 700); };
+      // swap the playing clip for a new file: same moment, same sound state, so it feels like nothing happened
+      let quickShown = false;
+      const swapTo = (url, ws, sh) => {
+        const wasAudible = audible(), at = live && live.ready ? Math.max(0, clock()) : (v.src && !v.paused ? v.currentTime : 0);
+        stopLive();
+        v.pause(); delete demo.dataset.demo; v.src = url; v.poster = ""; v.load(); setWords(ws); line.innerHTML = ""; shotsNow = sh || null;
+        v.muted = !wasAudible;
+        v.addEventListener("loadedmetadata", () => { if (at && at < v.duration - 1) v.currentTime = at; }, { once: true });
+        v.play().catch(() => {});
+        label(wasAudible);
+        syncMusic();
+      };
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault(); quickShown = false;
+        btn.disabled = true; startProgress();
+        // instant: YouTube's own player starts in the middle of the episode right now, before the server answers
+        const idm = input.value.match(/(?:v=|youtu\.be\/|shorts\/|live\/|embed\/)([A-Za-z0-9_-]{11})/);
+        if (idm) { setWords([]); line.innerHTML = ""; startLive({ vid: idm[1], start: null, length: 45 });
+                   badge.textContent = "Your show"; demo.classList.add("yours"); reset.hidden = false; }
+        try {
+          const r = await fetch(API + "/api/preview", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ url: input.value }) });
+          const j = await r.json();
+          if (!r.ok) throw new Error(j.error || "Something went wrong.");
+          jobId = j.job; window.__previewApi = API;
+          for (;;) {
+            await new Promise((res) => setTimeout(res, 1000));
+            const s = await (await fetch(API + "/api/preview/" + j.job)).json();
+            if (s.status === "error") throw new Error(s.error);
+            setStage(s.status);
+            if (s.live && s.live.plan && live && !live.plan) live.plan = s.live.plan;   // the framing plan arrives a few seconds in
+            if (s.live && live && !live.server && s.status !== "ready") {
+              // the server found the exact start and the words: snap to the sentence, captions on
+              live.server = true; live.start = s.live.start;
+              if (!live.ready) { live.x = s.live.x ?? live.x; live.place && live.place(); }   // aim once, before it plays; never mid-video
+              else {
+                // already playing (the usual case): the jump to the sentence is a cut anyway, so the new aim rides on it.
+                // Hidden for that instant, re-aimed, revealed once the new spot is actually playing: no frame ever shows
+                // in the wrong crop (the stray-frame rule).
+                const lb = $(".live", demo); if (lb) lb.style.opacity = "0";
+                live.x = s.live.x ?? live.x; live.place && live.place(); live.reveal = true;
+                live.player.seekTo(live.start, true);
+                setTimeout(() => { if (live && live.reveal) { live.reveal = false; const b = $(".live", demo); if (b) b.style.opacity = ""; } }, 2500);   // never stay hidden
+              }
+              setWords(s.live.words); line.innerHTML = "";
+              say("Playing it live. Flip through the styles while we frame it vertical…");
+              continue;
+            }
+            // quick pass: a frame-exact vertical clip from the small download, a few seconds in; 1080p swaps in later
+            if (s.video_lo && !quickShown && s.status !== "ready") {
+              quickShown = true; swapTo(API + s.video_lo, s.words, s.shots_lo);
+              say("Framed for vertical. Sharpening it to 1080p…");
+              continue;
+            }
+            if (s.status === "ready") {
+              swapTo(API + s.video, s.words, s.shots);
+              badge.textContent = "Your show"; demo.classList.add("yours"); endProgress();
+              say((s.title ? `“${s.title}”. ` : "") + "Framed for vertical. Flip through the styles."); reset.hidden = false;
+              break;
+            }
+          }
+        } catch (err) {
+          clearInterval(quipT); cancelAnimationFrame(raf); bar.hidden = true;
+          // a network failure (server down, offline) surfaces as a bare TypeError: say what it means instead
+          const offline = err instanceof TypeError || /failed to fetch|load failed|networkerror/i.test(err.message);
+          say(offline ? "Our preview is offline for a moment, so captions can't load. Try again in a minute." : err.message, true);
+          if (live) reset.hidden = false;
+        }
+        btn.disabled = false;
+      });
+      reset.addEventListener("click", () => {
+        const wasAudible = audible();
+        stopLive(); v.pause(); v.muted = !wasAudible; loadDemo(demoNow, true);
+        badge.textContent = styleName; demo.classList.remove("yours"); reset.hidden = true; say(""); syncMusic();
+      });
+    }
+  }
+
+  // logo banner: always drifting; a sideways swipe on the trackpad (or a drag) pushes it, then it eases back to its drift
+  if (!still) $$(".marq").forEach((m, k) => {
+    const tr = $(".track", m), dir = k % 2 ? 1 : -1, base = 34 * dir;     // px per second
+    let x = 0, v = base, last = performance.now(), drag = null;
+    const loop = (now) => {
+      const dt = Math.min(0.05, (now - last) / 1000); last = now;
+      if (!drag) { v += (base - v) * Math.min(1, dt * 2.2); x += v * dt; }
+      const half = tr.scrollWidth / 2;
+      if (half) { x = ((x % half) + half) % half - half; }
+      tr.style.transform = `translate3d(${x}px,0,0)`;
+      requestAnimationFrame(loop);
+    };
+    requestAnimationFrame(loop);
+    m.addEventListener("wheel", (e) => {
+      if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;            // vertical scroll stays the page's
+      e.preventDefault(); x -= e.deltaX; v = -e.deltaX * 30 || base;
+    }, { passive: false });
+    m.addEventListener("pointerdown", (e) => { drag = { x: e.clientX, t: performance.now() }; m.setPointerCapture(e.pointerId); });
+    m.addEventListener("pointermove", (e) => { if (!drag) return; const d = e.clientX - drag.x, n = performance.now(); x += d; v = d / Math.max(0.016, (n - drag.t) / 1000); drag = { x: e.clientX, t: n }; });
+    const up = () => { drag = null; }; m.addEventListener("pointerup", up); m.addEventListener("pointercancel", up);
+  });
+
+  // split the statement into words
+  const say = $("[data-words]");
+  if (say) say.innerHTML = say.textContent.trim().split(/\s+/).map((w) => `<span class="w">${w}</span>`).join(" ");
+
+  // feature cards: their little app animations only run while the card is on screen
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle("inview", e.isIntersecting)), { threshold: 0.35 });
+    $$(".fx-c").forEach((c) => io.observe(c));
+  } else $$(".fx-c").forEach((c) => c.classList.add("inview"));
+
+  // panels: each feature card opens its own; close with ×, Esc or a click outside. Videos stop when it closes.
+  $$("[data-open]").forEach((b) => b.addEventListener("click", () => { const d = document.getElementById(b.dataset.open); if (d) d.showModal(); }));
+  $$("dialog.modal").forEach((d) => {
+    $(".mclose", d).addEventListener("click", () => d.close());
+    d.addEventListener("click", (e) => { if (e.target === d) d.close(); });
+    d.addEventListener("close", () => $$("video", d).forEach((v) => v.pause()));
+  });
+
+  // click-to-play: only the trailer autoplays; every other clip is a thumbnail with a play button
+  $$("video[data-click]").forEach((v) => {
+    const box = v.parentElement, btn = $(".play", box);
+    const start = () => { document.dispatchEvent(new Event("pc:othersound"));
+      $$("video[data-click]").forEach((o) => { if (o !== v) o.pause(); }); v.muted = false; v.play().catch(() => {}); };
+    btn?.addEventListener("click", start);
+    v.addEventListener("click", () => (v.paused ? start() : v.pause()));
+    v.addEventListener("play", () => box.classList.add("playing"));
+    v.addEventListener("pause", () => box.classList.remove("playing"));
+    v.addEventListener("ended", () => box.classList.remove("playing"));
+  });
+
+  // hero: the floating clips drift slowly, and lean a little toward the mouse
+  const fls = $$(".fl");
+  if (fls.length && !still) {
+    const seeds = fls.map(() => Math.random() * 1000);
+    let mx = 0, my = 0;
+    if (matchMedia("(pointer: fine)").matches) addEventListener("pointermove", (e) => { mx = e.clientX / innerWidth - 0.5; my = e.clientY / innerHeight - 0.5; }, { passive: true });
+    const drift = (t) => {
+      fls.forEach((el, i) => {
+        const depth = 0.6 + (i % 3) * 0.3, s = seeds[i] + t / 1000;
+        el.style.setProperty("--dx", `${Math.sin(s * 0.35) * 8}px`); el.style.setProperty("--dy", `${Math.cos(s * 0.28) * 10}px`);
+        el.style.setProperty("--px", `${-mx * 26 * depth}px`); el.style.setProperty("--py", `${-my * 20 * depth}px`);
+      });
+      requestAnimationFrame(drift);
+    };
+    requestAnimationFrame(drift);
+  }
+
+  const tiles = $(".tiles");
+  if (still || !window.gsap || !window.ScrollTrigger) {
+    document.documentElement.classList.remove("motion");
+    $$(".say .w").forEach((w) => w.classList.add("on"));
+    if (tiles) tiles.classList.add("done");
+    return;
+  }
+  gsap.registerPlugin(ScrollTrigger);
+  const ease = "expo.out";
+
+  // hero: lines rise out of their masks, then the copy, then the window settles
+  gsap.timeline({ defaults: { ease } })
+    .to(".hero2 h1 .ln > span", { y: 0, duration: 1.1, stagger: 0.09 })
+    .to(".hero2 .rise", { opacity: 1, y: 0, duration: 0.9, stagger: 0.08 }, "-=0.8")
+    .to(".fl", { opacity: (i, el) => +(getComputedStyle(el).getPropertyValue("--o") || 1), duration: 1.2, stagger: 0.08 }, "-=1");
+  // the window simply rises in with the copy: no tilt
+
+  // the statement lights up word by word as you read
+  const ws = $$(".say .w");
+  ScrollTrigger.create({ trigger: ".say", start: "top 75%", end: "bottom 55%", scrub: true,
+    onUpdate: (st) => { const n = Math.round(st.progress * ws.length); ws.forEach((w, k) => w.classList.toggle("on", k < n)); } });
+
+  // everything else fades up as it arrives
+  ScrollTrigger.batch(".fade", { start: "top 88%", once: true,
+    onEnter: (els) => gsap.to(els, { opacity: 1, y: 0, duration: 1, ease, stagger: 0.08 }) });
+
+  // numbers count up
+  $$("[data-count]").forEach((el) => {
+    const to = parseFloat(el.dataset.count), dec = +el.dataset.dec || 0, suf = el.dataset.suf || "", o = { v: 0 };
+    ScrollTrigger.create({ trigger: el, start: "top 90%", once: true, onEnter: () =>
+      gsap.to(o, { v: to, duration: 1.4, ease: "power3.out", onUpdate: () => el.textContent = o.v.toFixed(dec) + suf }) });
+  });
+
+  // thirty rough clips become five finished ones
+  if (tiles) ScrollTrigger.create({ trigger: tiles, start: "top 70%", once: true, onEnter: () => tiles.classList.add("done") });
+})();
+// the edge gradient: ring colours down the page, fully black by the time "Got a show?" starts (measured, so it
+// lands right at every screen size)
+(() => {
+  const f = document.querySelector(".frame-all"), end = document.querySelector(".end");
+  if (!f || !end) return;
+  const fit = () => {
+    const H = f.offsetHeight, stop = Math.max(400, end.getBoundingClientRect().top - f.getBoundingClientRect().top);
+    const run = stop - 160, at = (k) => Math.round(160 + run * k * 0.82) + "px";
+    f.style.background = `linear-gradient(var(--bg), var(--bg)) padding-box, linear-gradient(180deg, #000 0, #000 60px, var(--blue) ${at(0.05)}, ` +
+      `var(--pink) ${at(0.28)}, var(--orange) ${at(0.5)}, var(--yellow) ${at(0.72)}, var(--green) ${at(0.92)}, #000 ${stop}px, #000 ${H}px) border-box`;
+  };
+  fit(); addEventListener("resize", fit); addEventListener("load", fit);
+  if (window.ResizeObserver) new ResizeObserver(fit).observe(f);
+})();
