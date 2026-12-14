@@ -30,9 +30,14 @@
   const nav = $(".nav"); const onScroll = () => nav.classList.toggle("scrolled", scrollY > 8);
   addEventListener("scroll", onScroll, { passive: true }); onScroll();
 
+  // phones that refuse autoplay (iPhone Low Power Mode, data saver): every clip that was turned away starts on the
+  // visitor's first touch anywhere (a scroll counts), so nobody is left looking at a still frame
+  const wake = new Set(), wakeAll = () => { wake.forEach((x) => x.play().catch(() => {})); wake.clear(); };
+  ["touchstart", "pointerdown", "keydown"].forEach((t) => addEventListener(t, wakeAll, { passive: true }));
+  window.__pcWake = wake;
   // videos: play only while on screen; one with sound at a time
   const vio = new IntersectionObserver((es) => es.forEach((e) => {
-    const v = e.target; if (e.isIntersecting && (!still || v.dataset.user)) v.play().catch(() => {}); else v.pause();
+    const v = e.target; if (e.isIntersecting && (!still || v.dataset.user)) v.play().catch(() => wake.add(v)); else { v.pause(); wake.delete(v); }
   }), { threshold: 0.25 });
   $$("video[data-auto]").forEach((v) => { v.muted = true; vio.observe(v); });
   $$(".snd").forEach((b) => b.addEventListener("click", () => {
@@ -295,7 +300,7 @@
     new IntersectionObserver((es) => es.forEach((e) => {
       inView = e.isIntersecting;
       if (!inView) return v.pause();
-      if (!live) v.play().catch(() => {});                 // while their own clip shows, the hidden example stays stopped
+      if (!live) v.play().catch(() => (window.__pcWake ? window.__pcWake.add(v) : addEventListener("touchstart", () => v.play().catch(() => {}), { once: true, passive: true })));   // refused (Low Power Mode): starts on first touch
       if (unlocked && wantSound && !audible()) { tryVoice(); syncMusic(); }
     }), { threshold: 0.3 }).observe(demo);
     $$(".seg:not(.tracks) button").forEach((b) => b.addEventListener("click", () => {
