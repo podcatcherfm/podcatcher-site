@@ -118,7 +118,7 @@
       demo.dataset.s = st; styleName = b.dataset.label; badge.textContent = styleName;
     };
     const loadDemo = (d, play) => {
-      demo.dataset.demo = d.id; v.poster = "/media/demos/" + d.id + ".jpg"; v.src = "/media/demos/" + d.id + ".mp4";
+      demo.dataset.demo = d.id; v.poster = "/media/demos/" + d.id + ".jpg"; v.src = "https://preview.podcatcher.fm/site-media/media/demos/" + d.id + ".mp4";
       v.setAttribute("aria-label", d.name + ", captioned live in the selected style");
       if (play) { v.load(); v.play().catch(() => {}); }
       fetch("/media/demos/" + d.id + ".json").then((r) => r.json()).then((j) => { setWords(j.words || j); shotsNow = j.shots && j.shots.length ? j.shots : null; });
