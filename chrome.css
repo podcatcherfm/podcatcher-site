@@ -22,3 +22,8 @@
   .foot .row { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; gap: 18px; }
   .foot .row > img, .foot .row > nav, .foot .row > .social { justify-self: center; }
 }
+
+/* phones: no accidental zoom, no sideways scroll (2026-12-15) */
+html, body { overflow-x: clip; }
+@media (max-width: 900px) { input, select, textarea { font-size: 16px !important; } }   /* iPhones zoom into any field under 16px */
+a, button, label, .tcard, .snd, .rail-nav { touch-action: manipulation; }                  /* no double-tap zoom; pinch still works */
