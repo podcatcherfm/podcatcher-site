@@ -145,7 +145,7 @@
       if (live && live.ready && live.track && !live.reveal && !live.dip) {      // follow whoever is on camera
         const t = clock() + 0.15;                                 // the dip starts a beat before the cut
         let e = null; for (const k of live.track) { if (k.t <= t) e = k; else break; }
-        if (e && Math.abs(e.x - live.x) > 0.02) followTo(e.x);
+        if (e && (live.wide || Math.abs(e.x - live.x) > 0.02)) followTo(e.x);
       }
 
       { // split-screen shots: captions sit on the seam between the two people
@@ -258,7 +258,7 @@
     const stopLive = () => {
       if (!live) return;
       try { live.player.destroy(); } catch (_) {}
-      $(".live", demo)?.remove(); demo.classList.remove("live"); live = null; clock = () => v.currentTime;
+      $(".live", demo)?.remove(); demo.classList.remove("live", "wide"); live = null; clock = () => v.currentTime;
     };
     // Following the speaker in YouTube's player: the crop only ever moves inside a quick dip to black that straddles
     // the camera cut, so no frame plays in the wrong crop (the stray-frame rule) and to the eye it reads as the cut.
@@ -266,32 +266,89 @@
       const f = $(".live .frame16", demo); if (!f || !live) return;
       live.dip = true; f.style.transition = "opacity 70ms ease-in"; f.style.opacity = "0";
       setTimeout(() => {
-        if (!live) return; live.x = x; live.place && live.place();
+        if (!live) return; live.x = x; live.wide = false; live.place && live.place();
         f.style.transition = "opacity 150ms ease-out"; f.style.opacity = "";
         setTimeout(() => { if (live) live.dip = false; f.style.transition = ""; }, 170);
       }, 250);
     };
+    const wideOn = () => {
+      const f = $(".live .frame16", demo); if (!f || !live || live.wide) return;
+      if (live.reveal) { live.wide = true; live.place && live.place(); return; }      // not on screen yet: just set it
+      live.dip = true; f.style.transition = "opacity 120ms ease-in"; f.style.opacity = "0";
+      setTimeout(() => {
+        if (!live) return; live.wide = true; live.place && live.place();
+        f.style.transition = "opacity 200ms ease-out"; f.style.opacity = "";
+        setTimeout(() => { if (live) live.dip = false; f.style.transition = ""; }, 220);
+      }, 140);
+    };
+    // WARM PLAYER: YouTube's player boots invisibly in the background before anyone pastes, so a pasted link just
+    // loads into it and plays in a fraction of a second. There's no player to create at paste time.
+    const PV = { autoplay: 0, mute: 1, cc_load_policy: 0, controls: 0, rel: 0, playsinline: 1, iv_load_policy: 3, disablekb: 1, fs: 0, origin: location.origin };
+    const SHELL = `<div class="poster16" style="opacity:0"><i class="pb"></i><i class="pf"></i></div><div class="frame16" style="opacity:0"><div class="ytp"></div></div>`;
+    let warm = null;
+    const onYTState = (e) => {
+      if (!live || live.player !== e.target) return;
+      // reveal only once the chosen moment is really playing (a warm player may play a beat from 0 before its seek lands)
+      if (e.data === 1 && live.reveal && (live.start == null || e.target.getCurrentTime() >= live.start - 1.5)) {
+        setTimeout(() => { if (live) { live.reveal = false; const b = $(".live .frame16", demo); if (b) { b.style.transition = "opacity 140ms ease-out"; b.style.opacity = "";
+          setTimeout(() => { b.style.transition = ""; if (live) { live.revealed = true; live.place && live.place(); } }, 160); } } }, 40);
+      }
+      // YouTube re-applies the viewer's own caption setting whenever playback starts: switch it off every time
+      if (e.data === 1) { try { e.target.unloadModule("captions"); e.target.unloadModule("cc"); e.target.setOption("captions", "track", {}); } catch (_) {} }
+    };
+    const warmUp = async () => {
+      if (warm) return;
+      const YT = await loadYT();
+      if (warm) return;
+      const box = document.createElement("div"); box.className = "warm";
+      Object.assign(box.style, { position: "absolute", inset: "0", overflow: "hidden", zIndex: "0", visibility: "hidden", pointerEvents: "none" });
+      box.innerHTML = SHELL;
+      demo.appendChild(box);
+      const ch = demo.clientHeight || 640;
+      Object.assign($(".frame16", box).style, { position: "absolute", left: "0px", top: "0px", width: ch * 16 / 9 + "px", height: ch + "px", overflow: "hidden" });
+      const w = { box, ready: false };
+      w.player = new YT.Player($(".ytp", box), { width: "100%", height: "100%", playerVars: PV,
+        events: { onReady: () => { w.ready = true; }, onStateChange: onYTState } });
+      warm = w;
+    };
+    const startClock = () => {
+      let rawT = -1, rawAt = 0;
+      clock = () => { if (!live || !live.ready) return 0;
+        const raw = live.player.getCurrentTime(), now = performance.now();
+        if (raw !== rawT) { rawT = raw; rawAt = now; return raw - live.start; }
+        return raw - live.start + (live.player.getPlayerState() === 1 ? Math.min(0.5, (now - rawAt) / 1000) : 0); };
+    };
+    const soundTo = (p) => { const vv = $("#vol-voice"); if (vv) p.setVolume(+vv.value);
+      if (wantSound && unlocked) p.unMute(); else p.mute(); label(wantSound && unlocked);
+      try { p.unloadModule("captions"); p.unloadModule("cc"); } catch (_) {} };
+    const midOf = (d) => (d > 240 ? Math.min(Math.max(d * 0.45, 180), d * 0.9 - 60) : Math.max(0, (d - 45) / 2));   // the server's own rule
     const startLive = async (L) => {
-      // The old picture (their previous link, or the example) holds exactly as it is until the new link's thumbnail
-      // has loaded, then crossfades into it: nothing old flashes back, and there's no black gap.
+      // The old picture (their previous link, or the example) holds exactly as it is until the new link has something
+      // to show, then crossfades into it: nothing old flashes back, and there's no black gap.
       const oldBox = live ? $(".live", demo) : null, oldPlayer = live && live.player;
       if (oldBox) {
         try { oldPlayer.mute(); } catch (_) {}
         oldBox.classList.remove("live");
-        Object.assign(oldBox.style, { position: "absolute", inset: "0", zIndex: "1", overflow: "hidden", background: "#000" });
+        Object.assign(oldBox.style, { position: "absolute", inset: "0", zIndex: "0", overflow: "hidden", background: "#000" });
         const of = oldBox.querySelector(".frame16"); if (of) of.style.position = "absolute";
         const oi = oldBox.querySelector("iframe"); if (oi) { oi.id = ""; Object.assign(oi.style, { position: "absolute", inset: "0", width: "100%", height: "100%", border: "0" }); }
         live = null;
       } else stopLive();
-      const retire = () => { if (oldBox) { try { oldPlayer.destroy(); } catch (_) {} oldBox.remove(); } };
-      const box = document.createElement("div"); box.className = "live"; box.style.background = "transparent";
-      box.innerHTML = `<div class="poster16" style="opacity:0"></div><div class="frame16" style="opacity:0"><div class="ytp"></div></div>`;
+      let retired = false;
+      const retire = () => { if (retired) return; retired = true; if (oldBox) { try { oldPlayer.destroy(); } catch (_) {} oldBox.remove(); } };
+      // a warm player is adopted where it sits (moving an iframe in the page would reload it); otherwise a new shell
+      const w = warm && warm.ready ? warm : null;
+      let box;
+      if (w) { warm = null; box = w.box; box.className = "live"; Object.assign(box.style, { visibility: "", pointerEvents: "", zIndex: "", background: "transparent" }); }
+      else { box = document.createElement("div"); box.className = "live"; box.style.background = "transparent"; box.innerHTML = SHELL; demo.appendChild(box); }
       { const p = $(".poster16", box), th = (q) => `https://i.ytimg.com/vi/${L.vid}/${q}.jpg`;
-        Object.assign(p.style, { position: "absolute", top: "0", backgroundSize: "cover", backgroundPosition: "center", transition: "opacity 160ms ease-out" });
+        Object.assign(p.style, { position: "absolute", inset: "0", overflow: "hidden", transition: "opacity 160ms ease-out", opacity: "0" });
+        Object.assign($(".pb", p).style, { position: "absolute", inset: "-8%", backgroundSize: "cover", backgroundPosition: "center", filter: "blur(22px) brightness(0.55)" });
+        Object.assign($(".pf", p).style, { position: "absolute", left: "0", width: "100%", backgroundSize: "cover", backgroundPosition: "center" });
         let shown = false, sharp = false;
         const showPoster = (src, isSharp) => {
           if (sharp) return; if (isSharp) sharp = true;
-          p.style.backgroundImage = `url(${src})`;
+          $(".pb", p).style.backgroundImage = $(".pf", p).style.backgroundImage = `url(${src})`;
           if (shown) return; shown = true; p.style.opacity = "1";
           setTimeout(() => { box.style.background = ""; retire(); }, 170);
         };
@@ -299,44 +356,56 @@
         const hi = new Image(); hi.onload = () => { if (hi.naturalWidth > 200) showPoster(hi.src, true); }; hi.src = th("maxresdefault");
         setTimeout(() => { if (!shown) { shown = true; box.style.background = ""; retire(); } }, 1500);   // never wait on a slow image
       }
-      demo.appendChild(box); demo.classList.add("live"); v.pause(); v.muted = true;   // the example never plays under a visitor's own clip
-      // full-bleed 9:16: the 16:9 player is sized to the frame's height and slid so the speaker (from the storyboard) sits centre
+      demo.classList.add("live"); v.pause(); v.muted = true;   // the example never plays under a visitor's own clip
       live = { start: L.start, length: L.length || 45, ready: false, x: L.x ?? 0.5, plan: L.plan || null, server: L.start != null, track: L.track || null, exact: false, dip: false, reveal: true };
-      setTimeout(() => { if (live && live.reveal) { live.reveal = false; const b = $(".live .frame16", demo); if (b) b.style.opacity = ""; } }, 6000);   // never stay on the thumbnail
-      // instant vertical: aim on the speaker's face (from YouTube's preview thumbnails) within a second or two.
-      // Hard rule: this crop NEVER moves with the video. YouTube's player clock is too coarse to move a crop on the
-      // exact frame of a camera cut, and a crop that moves late is a stray frame. It holds still until the
-      // frame-exact vertical clip (quick pass, then 1080p) takes over.
+      const mine = live;
+      setTimeout(() => { if (live === mine && live.reveal) { live.reveal = false; const b = $(".live .frame16", demo); if (b) b.style.opacity = ""; } }, 6000);   // never stay on the thumbnail
+      // full-bleed 9:16: the 16:9 player is sized to the frame's height and slid so the speaker sits centre.
+      // The crop only ever moves inside a dip (followTo), never with the picture showing: the stray-frame rule.
       const place = () => {
         const f = $(".frame16", box); if (!f || !live) return;
-        const ch = demo.clientHeight, cw = demo.clientWidth, W = ch * 16 / 9;
-        const left = Math.max(cw - W, Math.min(0, cw / 2 - live.x * W));
-        Object.assign(f.style, { width: W + "px", height: ch + "px", left: left + "px", top: "0px" });
-        const p = $(".poster16", box); if (p) Object.assign(p.style, { width: W + "px", height: ch + "px", left: left + "px" });
+        const ch = demo.clientHeight, cw = demo.clientWidth, p = $(".poster16", box);
+        const W = ch * 16 / 9, left = Math.max(cw - W, Math.min(0, cw / 2 - live.x * W));
+        Object.assign(f.style, { position: "", width: W + "px", height: ch + "px", left: left + "px", top: "0px" });
+        if (p) p.style.display = live.revealed ? "none" : "";
+        const pf = p && $(".pf", p); if (pf) Object.assign(pf.style, { width: W + "px", height: ch + "px", left: left + "px", top: "0px" });
+        // YouTube's title bar and logo: the player is 30% taller than the picture, so YouTube centres the video with
+        // empty bands above and below, its title and logo land in those bands, and the bands sit outside the frame.
+        f.style.overflow = "hidden";
+        const fr = f.querySelector("iframe"); if (fr) Object.assign(fr.style, { position: "absolute", left: "0", width: "100%", height: "130%", top: "-15%" });
       };
       live.place = place;
       place(); addEventListener("resize", place);
+      if (w) {
+        // warm: the video loads into the already-running player; as soon as YouTube knows its length, jump to the middle
+        const p = live.player = w.player;
+        soundTo(p);
+        // its length comes first (metadata only, no video), so it loads once, straight at the moment it plays from
+        const t0 = performance.now();
+        const go = () => {
+          if (live !== mine) return;
+          if (live.start == null) {
+            const d = p.getDuration() || 0;
+            if (!d) { if (performance.now() - t0 < 10000) setTimeout(go, 25); else { live.start = 0; go(); } return; }
+            live.start = midOf(d);
+          }
+          p.loadVideoById({ videoId: L.vid, startSeconds: live.start });
+          live.ready = true; place(); startClock();
+        };
+        if (L.start != null) go(); else { p.cueVideoById({ videoId: L.vid }); go(); }
+        ("requestIdleCallback" in window ? requestIdleCallback : (f) => setTimeout(f, 800))(() => warmUp(), { timeout: 2500 });   // the next one
+        return;
+      }
       const YT = await loadYT();
       live.player = new YT.Player($(".ytp", box), {
         videoId: L.vid, width: "100%", height: "100%",
-        playerVars: { autoplay: 1, mute: 1, cc_load_policy: 0, controls: 0, rel: 0, playsinline: 1, iv_load_policy: 3, disablekb: 1, fs: 0,
-                      ...(L.start != null ? { start: Math.floor(L.start) } : {}), origin: location.origin },
-        events: { onReady: (e) => { const vv = $("#vol-voice"); if (vv) e.target.setVolume(+vv.value);
-                                    if (wantSound && unlocked) e.target.unMute(); else e.target.mute(); label(wantSound && unlocked); try { e.target.unloadModule("captions"); e.target.unloadModule("cc"); } catch (_) {}
-                                    if (live.start == null) {          // before the server answers: jump to the middle (the server's own rule)
-                                      const d = e.target.getDuration() || 0;
-                                      live.start = d > 240 ? Math.min(Math.max(d * 0.45, 180), d * 0.9 - 60) : Math.max(0, (d - 45) / 2);
-                                    }
-                                    e.target.seekTo(live.start, true); e.target.playVideo(); live.ready = true;
-                                    let rawT = -1, rawAt = 0;
-                                    clock = () => { if (!live || !live.ready) return 0;
-                                      const raw = live.player.getCurrentTime(), now = performance.now();
-                                      if (raw !== rawT) { rawT = raw; rawAt = now; return raw - live.start; }
-                                      return raw - live.start + (live.player.getPlayerState() === 1 ? Math.min(0.5, (now - rawAt) / 1000) : 0); }; },
-                  // YouTube re-applies the viewer's own caption setting whenever playback starts: switch it off every time
-                  onStateChange: (e) => { if (e.data === 1 && live && live.reveal) { setTimeout(() => { if (live) { live.reveal = false; const b = $(".live .frame16", demo); if (b) { b.style.transition = "opacity 140ms ease-out"; b.style.opacity = ""; setTimeout(() => { b.style.transition = ""; $(".live .poster16", demo)?.remove(); }, 160); } } }, 60); }
-                                        if (e.data === 1) { try { e.target.unloadModule("captions"); e.target.unloadModule("cc"); e.target.setOption("captions", "track", {}); } catch (_) {} } } },
+        playerVars: { ...PV, autoplay: 1, ...(L.start != null ? { start: Math.floor(L.start) } : {}) },
+        events: { onReady: (e) => { soundTo(e.target);
+                                    if (live.start == null) live.start = midOf(e.target.getDuration() || 0);
+                                    e.target.seekTo(live.start, true); e.target.playVideo(); live.ready = true; live.place && live.place(); startClock(); },
+                  onStateChange: onYTState },
       });
+      warmUp();
     };
     const snd = $(".snd", demo);
     snd.addEventListener("click", () => {
@@ -430,7 +499,7 @@
       // YouTube's player script loads while the page is idle, so it's ready before anyone pastes
       for (const h of ["https://www.youtube.com", "https://i.ytimg.com", "https://www.google.com", API]) {
         const l = document.createElement("link"); l.rel = "preconnect"; l.href = h; l.crossOrigin = ""; document.head.appendChild(l); }
-      ("requestIdleCallback" in window ? requestIdleCallback : (f) => setTimeout(f, 1500))(() => loadYT(), { timeout: 3000 });
+      ("requestIdleCallback" in window ? requestIdleCallback : (f) => setTimeout(f, 1500))(() => warmUp(), { timeout: 3000 });
       form.addEventListener("submit", async (e) => {
         e.preventDefault(); quickShown = false;
         const myRun = ++runN; lastId = idOf(input.value) || lastId;
@@ -445,10 +514,13 @@
           const j = await r.json();
           if (!r.ok) throw new Error(j.error || "Something went wrong.");
           jobId = j.job; window.__previewApi = API;
+          let misses = 0;
           for (;;) {
             await new Promise((res) => setTimeout(res, 400));
             if (myRun !== runN) return;                            // a newer link took over
-            const s = await (await fetch(API + "/api/preview/" + j.job)).json();
+            let s;
+            try { s = await (await fetch(API + "/api/preview/" + j.job)).json(); misses = 0; }
+            catch (e2) { if (++misses < 12) continue; throw e2; }   // one dropped check never ends a run: retry ~5 s
             if (myRun !== runN) return;
             if (s.status === "error") throw new Error(s.error);
             setStage(s.status);
