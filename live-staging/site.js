@@ -373,6 +373,7 @@
       // phones that refuse to start video by themselves (iPhone Low Power Mode, data saver): after a moment with nothing
       // playing, a touch on the thumbnail goes straight into YouTube's player and starts it. No label; the thumbnail
       // just holds. (A fully invisible frame never receives taps, so it sits at 1% until it plays.)
+      setTimeout(() => { if (live === mine && live.ready && !live.played) try { live.player.playVideo(); } catch (_) {} }, 1500);
       setTimeout(() => { if (live === mine && !live.played) { demo.classList.add("tapplay");
         const f = $(".frame16", box), fr = f && $("iframe", f);
         if (fr) fr.style.pointerEvents = "auto"; if (f && live.reveal) f.style.opacity = "0.01"; } }, 3000);
@@ -438,6 +439,11 @@
       wantSound = on;
       snd.setAttribute("aria-pressed", String(on)); snd.textContent = on ? "Mute" : "Sound"; setTimeout(syncMusic, 0);
     });
+    // a phone that didn't start the live player by itself starts it on the visitor's next touch anywhere on the page
+    // (a scroll, a tap on a style, the Sound button): the touch lets the page tell YouTube's player to play
+    const kick = () => { if (!live || !live.ready || live.played) return; const p = live.player;
+      try { if (wantSound && unlocked) p.unMute(); p.playVideo(); } catch (_) {} };
+    ["touchend", "pointerup", "click", "keydown"].forEach((t) => addEventListener(t, kick, { capture: true, passive: true }));
     let awayLive = false;
     document.addEventListener("visibilitychange", () => {
       if (document.hidden) {
