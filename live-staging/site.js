@@ -184,7 +184,7 @@
     const syncMusic = () => {                       // music plays only while it's switched on AND the clip has sound
       // music follows the visitor's own choices only (music switch, Sound/Mute, on screen): never a swap, a reload,
       // a buffering pause or a muted YouTube player. Swapping clips must sound like nothing happened.
-      const want = musicOn && wantSound && unlocked && inView && selected();
+      const want = musicOn && wantSound && unlocked && inView && !document.hidden && selected();
       if (want) { ensureAudio(); const src = selected().dataset.src;
                   if (!music.src.endsWith(src)) { music.src = src; music.currentTime = 0; }
                   music.play().catch(() => {}); lastGain = -1; }
@@ -286,12 +286,21 @@
     const PV = { autoplay: 0, mute: 1, cc_load_policy: 0, controls: 0, rel: 0, playsinline: 1, iv_load_policy: 3, disablekb: 1, fs: 0, origin: location.origin };
     const SHELL = `<div class="poster16" style="opacity:0"><i class="pb"></i><i class="pf"></i></div><div class="frame16" style="opacity:0"><div class="ytp"></div></div>`;
     let warm = null;
+    const revealNow = (fade) => {            // the thumbnail is removed only once the footage has fully faded in over it
+      if (!live) return; const mine = live; live.reveal = false;
+      const b = $(".live .frame16", demo); if (b) b.style.opacity = "";
+      setTimeout(() => { if (live === mine) { live.revealed = true; live.place && live.place(); } }, fade || 0);
+    };
     const onYTState = (e) => {
       if (!live || live.player !== e.target) return;
+      if (e.data === 1 && !live.played) {                     // really playing: the tap-to-play fallback is no longer needed
+        live.played = true; demo.classList.remove("tapplay");
+        const fr = $(".live .frame16 iframe", demo); if (fr) fr.style.pointerEvents = "";
+      }
       // reveal only once the chosen moment is really playing (a warm player may play a beat from 0 before its seek lands)
       if (e.data === 1 && live.reveal && (live.start == null || e.target.getCurrentTime() >= live.start - 1.5)) {
-        setTimeout(() => { if (live) { live.reveal = false; const b = $(".live .frame16", demo); if (b) { b.style.transition = "opacity 140ms ease-out"; b.style.opacity = "";
-          setTimeout(() => { b.style.transition = ""; if (live) { live.revealed = true; live.place && live.place(); } }, 160); } } }, 40);
+        setTimeout(() => { if (live) { const b = $(".live .frame16", demo); if (b) b.style.transition = "opacity 140ms ease-out"; revealNow(170);
+          setTimeout(() => { if (b) b.style.transition = ""; }, 160); } }, 40);
       }
       // YouTube re-applies the viewer's own caption setting whenever playback starts: switch it off every time
       if (e.data === 1) { try { e.target.unloadModule("captions"); e.target.unloadModule("cc"); e.target.setOption("captions", "track", {}); } catch (_) {} }
@@ -359,7 +368,14 @@
       demo.classList.add("live"); v.pause(); v.muted = true;   // the example never plays under a visitor's own clip
       live = { start: L.start, length: L.length || 45, ready: false, x: L.x ?? 0.5, plan: L.plan || null, server: L.start != null, track: L.track || null, exact: false, dip: false, reveal: true };
       const mine = live;
-      setTimeout(() => { if (live === mine && live.reveal) { live.reveal = false; const b = $(".live .frame16", demo); if (b) b.style.opacity = ""; } }, 6000);   // never stay on the thumbnail
+      // never stay hidden on footage that IS playing; footage that never started stays on the thumbnail (no black box)
+      setTimeout(() => { if (live === mine && live.reveal && live.played) revealNow(); }, 6000);
+      // phones that refuse to start video by themselves (iPhone Low Power Mode, data saver): after a moment with nothing
+      // playing, a touch on the thumbnail goes straight into YouTube's player and starts it. No label; the thumbnail
+      // just holds. (A fully invisible frame never receives taps, so it sits at 1% until it plays.)
+      setTimeout(() => { if (live === mine && !live.played) { demo.classList.add("tapplay");
+        const f = $(".frame16", box), fr = f && $("iframe", f);
+        if (fr) fr.style.pointerEvents = "auto"; if (f && live.reveal) f.style.opacity = "0.01"; } }, 3000);
       // full-bleed 9:16: the 16:9 player is sized to the frame's height and slid so the speaker sits centre.
       // The crop only ever moves inside a dip (followTo), never with the picture showing: the stray-frame rule.
       const place = () => {
@@ -381,19 +397,18 @@
         const p = live.player = w.player;
         soundTo(p);
         // its length comes first (metadata only, no video), so it loads once, straight at the moment it plays from
-        const t0 = performance.now();
-        const go = () => {
-          if (live !== mine) return;
-          if (live.start == null) {
-            const d = p.getDuration() || 0;
-            if (!d) { if (performance.now() - t0 < 10000) setTimeout(go, 25); else { live.start = 0; go(); } return; }
-            live.start = midOf(d);
-          }
-          p.loadVideoById({ videoId: L.vid, startSeconds: live.start });
-          live.ready = true; place(); startClock(); soundTo(p);   // a tap that came in while loading applies now
-        };
-        if (L.start != null) go(); else { p.cueVideoById({ videoId: L.vid }); go(); }
-        ("requestIdleCallback" in window ? requestIdleCallback : (f) => setTimeout(f, 800))(() => warmUp(), { timeout: 2500 });   // the next one
+        // most podcasts run 10+ minutes, so it starts at 5:00 straight away (no round trip for the length first);
+        // the server's exact sentence arrives seconds later anyway. A short video gets its real middle once known.
+        const guessed = live.start == null; if (guessed) live.start = 300;
+        p.loadVideoById({ videoId: L.vid, startSeconds: live.start });
+        live.ready = true; place(); startClock(); soundTo(p);   // a tap that came in while loading applies now
+        if (guessed) { const t0 = performance.now(); const fix = () => {
+          if (live !== mine || live.server) return;
+          const d = p.getDuration() || 0;
+          if (!d) { if (performance.now() - t0 < 10000) setTimeout(fix, 50); return; }
+          if (d < 360) { live.start = midOf(d); live.reveal = !live.revealed; p.seekTo(live.start, true); } };
+          fix(); }
+        setTimeout(() => warmUp(), 700);   // the next link gets a ready player too
         return;
       }
       const YT = await loadYT();
@@ -422,6 +437,20 @@
       } else p.mute();
       wantSound = on;
       snd.setAttribute("aria-pressed", String(on)); snd.textContent = on ? "Mute" : "Sound"; setTimeout(syncMusic, 0);
+    });
+    let awayLive = false;
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) {
+        music.pause(); v.pause();
+        awayLive = !!(live && live.ready && live.player.getPlayerState && live.player.getPlayerState() === 1);
+        if (awayLive) try { live.player.pauseVideo(); } catch (_) {}
+      } else {
+        if (awayLive && live && live.ready) { const p = live.player; try { p.playVideo(); } catch (_) {}
+          // a phone may refuse to resume with sound outside a tap: keep the picture moving, muted, rather than frozen
+          setTimeout(() => { try { if (live && live.player === p && p.getPlayerState() !== 1) { p.mute(); label(false); p.playVideo(); } } catch (_) {} }, 700); }
+        else if (!live && inView) v.play().catch(() => { if (!v.muted) { v.muted = true; label(false); v.play().catch(() => {}); } });
+        awayLive = false; syncMusic();
+      }
     });
     new IntersectionObserver((es) => es.forEach((e) => {
       inView = e.isIntersecting;
@@ -554,7 +583,7 @@
                   live.x = nx; live.place && live.place(); live.reveal = true;
                   live.player.seekTo(live.start, true);
                 }
-                setTimeout(() => { if (live && live.reveal) { live.reveal = false; const b = $(".live .frame16", demo); if (b) b.style.opacity = ""; } }, 2500);   // never stay hidden
+                setTimeout(() => { if (live && live.reveal && live.played) revealNow(); }, 2500);   // never stay hidden
               }
               setWords(s.live.words); line.innerHTML = "";
               say("Playing it live. Flip through the styles while we frame it vertical…");
