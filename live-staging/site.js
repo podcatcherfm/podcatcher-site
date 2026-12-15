@@ -167,7 +167,34 @@
     const tell = (kind, value) => { const id = jobId || (demo.dataset.demo ? "demo:" + demo.dataset.demo : ""); if (!id) return; const api = (window.__previewApi || "");
       if (api) fetch(api + "/api/event", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ job: id, kind, value }) }).catch(() => {}); };
     // MUSIC: a bed under the clip, any track, its own volume, ducked under the voice using the word timings
-    const music = new Audio(); music.loop = true; music.preload = "none";
+    // The song is downloaded whole and decoded into memory, then looped from there: never streamed. iPhones glitch a
+    // streamed song routed through Web Audio (it sticks on a one-second loop whenever the stream stutters), and a
+    // song held in memory can't stutter. Same controls as an <audio> element: src, currentTime, play(), pause().
+    const music = (() => {
+      const cache = new Map(); let url = "", node = null, buf = null, at = 0, t0 = 0, playing = false, tok = 0;
+      const abs = (u) => new URL(u, location.href).href;
+      const load = (u) => { let pr = cache.get(u);
+        if (!pr) { pr = fetch(u).then((r) => r.arrayBuffer()).then((a) => new Promise((res, rej) => actx.decodeAudioData(a, res, rej)));
+                   pr.catch(() => cache.delete(u)); cache.set(u, pr); }
+        return pr; };
+      const stopNode = () => { if (node) { try { node.stop(); } catch (_) {} node.disconnect(); node = null; } };
+      const m = {
+        get src() { return url; },
+        set src(u) { u = abs(u); if (u === url) return; const was = playing; m.pause(); url = u; at = 0; if (was) m.play(); },
+        get currentTime() { return playing && buf && node ? (at + actx.currentTime - t0) % buf.duration : at; },
+        set currentTime(s) { const was = playing; m.pause(); at = s; if (was) m.play(); },
+        warm(u) { if (actx && u) load(abs(u)).catch(() => {}); },
+        play() {
+          if (!url || !actx || playing) return Promise.resolve();
+          playing = true; const my = ++tok, u = url;
+          return load(u).then((b) => { if (my !== tok || !playing || u !== url) return;
+            buf = b; stopNode(); node = actx.createBufferSource(); node.buffer = b; node.loop = true; node.connect(mg);
+            t0 = actx.currentTime; node.start(0, at % b.duration); });
+        },
+        pause() { if (!playing) return; if (node && buf) at = (at + actx.currentTime - t0) % buf.duration; playing = false; tok++; stopNode(); },
+      };
+      return m;
+    })();
     let actx = null, mg = null, musicOn = true, musicVol = 0.6, lastGain = -1;     // music is ON by default
     const rail = $(".rail"), sw = $(".mix .switch");
     // a fresh, random order of every track on every load
@@ -178,8 +205,8 @@
     const audible = () => (live && live.ready ? !live.player.isMuted() : !v.muted);
     const ensureAudio = () => {
       if (!actx) { actx = new (window.AudioContext || window.webkitAudioContext)(); mg = actx.createGain(); mg.gain.value = 0;
-                   actx.createMediaElementSource(music).connect(mg).connect(actx.destination); }
-      actx.resume();
+                   mg.connect(actx.destination); }
+      actx.resume(); const sel = selected(); if (sel) music.warm(sel.dataset.src);   // the song is in memory before it's needed
     };
     const syncMusic = () => {                       // music plays only while it's switched on AND the clip has sound
       // music follows the visitor's own choices only (music switch, Sound/Mute, on screen): never a swap, a reload,
