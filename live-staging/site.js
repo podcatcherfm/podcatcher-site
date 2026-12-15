@@ -501,7 +501,7 @@
         }, { once: true });
         setTimeout(show, 4000);                                // never hold forever on a slow connection
       };
-      let runN = 0, lastId = "";
+      let runN = 0, lastId = "", activeId = "";
       const idOf = (s) => (s.match(/(?:v=|youtu\.be\/|shorts\/|live\/|embed\/)([A-Za-z0-9_-]{11})/) || [])[1];
       // paste = go: a YouTube link starts the moment it lands in the box, no click needed
       input.addEventListener("input", () => { const id = idOf(input.value); if (id && id !== lastId) form.requestSubmit(); });
@@ -510,8 +510,12 @@
         const l = document.createElement("link"); l.rel = "preconnect"; l.href = h; l.crossOrigin = ""; document.head.appendChild(l); }
       ("requestIdleCallback" in window ? requestIdleCallback : (f) => setTimeout(f, 1500))(() => warmUp(), { timeout: 3000 });
       form.addEventListener("submit", async (e) => {
-        e.preventDefault(); quickShown = false;
-        const myRun = ++runN; lastId = idOf(input.value) || lastId;
+        e.preventDefault();
+        // the link that's already playing: a second tap (paste already started it) never restarts it
+        const vid = idOf(input.value);
+        if (vid && vid === activeId) return;
+        activeId = vid || ""; quickShown = false;
+        const myRun = ++runN; lastId = vid || lastId;
         swapN++; $(".swap-hold", demo)?.remove();          // a swap still pending from the previous link never lands
         startProgress();
         // instant: YouTube's own player starts in the middle of the episode right now, before the server answers
@@ -571,6 +575,7 @@
           }
         } catch (err) {
           if (myRun !== runN) return;
+          activeId = "";                                      // a failed link can be tried again
           clearInterval(quipT); cancelAnimationFrame(raf); bar.hidden = true;
           // a network failure (server down, offline) surfaces as a bare TypeError: say what it means instead
           const offline = err instanceof TypeError || /failed to fetch|load failed|networkerror/i.test(err.message);
@@ -580,6 +585,7 @@
         btn.disabled = false;
       });
       reset.addEventListener("click", () => {
+        activeId = ""; lastId = "";
         const wasAudible = wantSound && unlocked;
         stopLive(); v.pause(); v.muted = !wasAudible; loadDemo(demoNow, true);
         badge.textContent = styleName; demo.classList.remove("yours"); reset.hidden = true; say(""); syncMusic();
