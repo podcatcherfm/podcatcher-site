@@ -5,31 +5,429 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#000000">
 <title>Podcatcher · Help people find your podcast</title>
-<meta name="description" content="Podcatcher is one place to record, edit, publish and grow a video podcast, so every episode shows up everywhere people listen, watch and scroll. Opening to podcasters soon.">
+<meta name="description" content="Podcatcher is one place to record, edit, publish and grow a video podcast. Every episode goes out to YouTube, Spotify, Apple and every podcast app, and comes back as clips, a trailer, thumbnails, titles and posts made for each platform, in your show's look.">
 <link rel="canonical" href="https://podcatcher.fm/">
+<meta name="preview-api" content="https://preview.podcatcher.fm">
 <meta property="og:title" content="Podcatcher · Help people find your podcast">
-<meta property="og:description" content="One place to record, edit, publish and grow your podcast. Opening soon.">
+<meta property="og:description" content="One place to record, edit, publish and grow your podcast, with every episode made for every platform.">
+<meta property="og:image" content="https://podcatcher.fm/og.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/wordmark.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/site.css">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@500&family=Montserrat:wght@900&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<script>document.documentElement.classList.add(matchMedia("(prefers-reduced-motion: reduce)").matches ? "still" : "motion")</script>
 <link rel="stylesheet" href="/chrome.css">
 </head>
-<body class="hold-page">
+<body>
 
 <header class="nav"><div class="wrap">
   <a class="logo" href="/" aria-label="Podcatcher home"><img src="/logo.png" alt="Podcatcher" width="700" height="320"></a>
+  <nav aria-label="Main"><a href="#everything">Features</a><a href="#try">Try it</a><a href="#app">Hands on</a><a href="#faq">FAQ</a></nav>
   <div class="right"><a class="btn o" href="/contact">Contact</a><a class="btn w" href="/contact?topic=early">Get early access</a></div>
 </div></header>
 
-<main class="hold">
-  <div class="wrap">
-    <p class="eyebrow">Video-first podcast tool</p>
-    <h1>Help people<br><span class="mute">find your podcast.</span></h1>
-    <p class="lede">One place to record, edit, publish and grow your show. Podcatcher takes on the work that stops most podcasts from growing, so every episode shows up everywhere people listen, watch and scroll, without an extra week of editing.</p>
-    <p class="soon">Podcatcher is running real shows now and opening to more podcasters soon.</p>
-    <div class="cta"><a class="btn w" href="/contact?topic=early">Get early access</a></div>
+<section class="hero2" id="product">
+  <div class="floats" aria-hidden="true"><div class="fl f1"><video data-auto muted loop playsinline preload="none" poster="/media/john/trailer-916.jpg" src="/media/hero/john-trailer-916.mp4" aria-hidden="true"></video></div><div class="fl f2"><video data-auto muted loop playsinline preload="none" poster="/media/channel/wasnt-a-loser.jpg" src="/media/hero/channel-wasnt-a-loser.mp4" aria-hidden="true"></video></div><div class="fl f3"><video data-auto muted loop playsinline preload="none" poster="/media/jarred/clip-post-it.jpg" src="/media/hero/jarred-clip-post-it.mp4" aria-hidden="true"></video></div><div class="fl f4 capf" data-caps="/media/demos/robbins.json" data-s="mini" data-demo="robbins"><video data-auto muted loop playsinline preload="none" poster="/media/demos/robbins.jpg" src="/media/hero/demos-robbins-hero.mp4" aria-hidden="true"></video><div class="line" aria-hidden="true"></div></div><div class="fl f5"><video data-auto muted loop playsinline preload="none" poster="/media/claude/trailer-916.jpg" src="/media/hero/claude-trailer-916.mp4" aria-hidden="true"></video></div><div class="fl f6"><video data-auto muted loop playsinline preload="none" poster="/media/channel/motivation-is-a-word.jpg" src="/media/hero/channel-motivation-is-a-word.mp4" aria-hidden="true"></video></div></div>
+  <div class="wrap hero2-copy">
+    <p class="eyebrow rise">Video-first podcast tool</p>
+    <h1><span class="ln"><span>Help people</span></span><span class="ln"><span>find your podcast.</span></span></h1>
+    <p class="lede rise">One place to record, edit, publish and grow your show. Podcatcher takes on the work that stops most podcasts from growing, so <b>every episode shows up everywhere people listen, watch and scroll</b>, without an extra week of editing.</p>
+    <div class="ctas rise"><a class="btn w" href="/contact?topic=early">Get early access</a><a class="btn o" href="#try">Try it with your show</a></div>
   </div>
+</section>
+
+<div class="frame-all">
+<main>
+<section class="plat" aria-label="Where Podcatcher publishes and posts">
+  <div class="wrap"><p class="eyebrow">Your podcast content. Everywhere.</p></div>
+  <div class="marq r1"><ul class="track"><li><img src="/media/icons/applepodcasts.svg" alt="" width="22" height="22" loading="lazy"><span>Apple Podcasts</span></li><li><img src="/media/icons/spotify.svg" alt="" width="22" height="22" loading="lazy"><span>Spotify</span></li><li><img src="/media/icons/youtube.svg" alt="" width="22" height="22" loading="lazy"><span>YouTube</span></li><li><img src="/media/icons/youtubemusic.svg" alt="" width="22" height="22" loading="lazy"><span>YouTube Music</span></li><li><img src="/media/icons/amazonmusic.svg" alt="" width="22" height="22" loading="lazy"><span>Amazon Music</span></li><li><img src="/media/icons/audible.svg" alt="" width="22" height="22" loading="lazy"><span>Audible</span></li><li><img src="/media/icons/iheartradio.svg" alt="" width="22" height="22" loading="lazy"><span>iHeartRadio</span></li><li><img src="/media/icons/pandora.svg" alt="" width="22" height="22" loading="lazy"><span>Pandora</span></li><li><img src="/media/icons/deezer.svg" alt="" width="22" height="22" loading="lazy"><span>Deezer</span></li><li><img src="/media/icons/tunein.svg" alt="" width="22" height="22" loading="lazy"><span>TuneIn</span></li><li><img src="/media/icons/amazonalexa.svg" alt="" width="22" height="22" loading="lazy"><span>Alexa</span></li><li><img src="/media/icons/sonos.svg" alt="" width="22" height="22" loading="lazy"><span>Sonos</span></li><li><img src="/media/icons/pocketcasts.svg" alt="" width="22" height="22" loading="lazy"><span>Pocket Casts</span></li><li><img src="/media/icons/overcast.svg" alt="" width="22" height="22" loading="lazy"><span>Overcast</span></li><li><img src="/media/icons/castro.svg" alt="" width="22" height="22" loading="lazy"><span>Castro</span></li><li><img src="/media/icons/castbox.svg" alt="" width="22" height="22" loading="lazy"><span>Castbox</span></li><li><img src="/media/icons/podcastaddict.svg" alt="" width="22" height="22" loading="lazy"><span>Podcast Addict</span></li><li aria-hidden="true"><img src="/media/icons/applepodcasts.svg" alt="" width="22" height="22" loading="lazy"><span>Apple Podcasts</span></li><li aria-hidden="true"><img src="/media/icons/spotify.svg" alt="" width="22" height="22" loading="lazy"><span>Spotify</span></li><li aria-hidden="true"><img src="/media/icons/youtube.svg" alt="" width="22" height="22" loading="lazy"><span>YouTube</span></li><li aria-hidden="true"><img src="/media/icons/youtubemusic.svg" alt="" width="22" height="22" loading="lazy"><span>YouTube Music</span></li><li aria-hidden="true"><img src="/media/icons/amazonmusic.svg" alt="" width="22" height="22" loading="lazy"><span>Amazon Music</span></li><li aria-hidden="true"><img src="/media/icons/audible.svg" alt="" width="22" height="22" loading="lazy"><span>Audible</span></li><li aria-hidden="true"><img src="/media/icons/iheartradio.svg" alt="" width="22" height="22" loading="lazy"><span>iHeartRadio</span></li><li aria-hidden="true"><img src="/media/icons/pandora.svg" alt="" width="22" height="22" loading="lazy"><span>Pandora</span></li><li aria-hidden="true"><img src="/media/icons/deezer.svg" alt="" width="22" height="22" loading="lazy"><span>Deezer</span></li><li aria-hidden="true"><img src="/media/icons/tunein.svg" alt="" width="22" height="22" loading="lazy"><span>TuneIn</span></li><li aria-hidden="true"><img src="/media/icons/amazonalexa.svg" alt="" width="22" height="22" loading="lazy"><span>Alexa</span></li><li aria-hidden="true"><img src="/media/icons/sonos.svg" alt="" width="22" height="22" loading="lazy"><span>Sonos</span></li><li aria-hidden="true"><img src="/media/icons/pocketcasts.svg" alt="" width="22" height="22" loading="lazy"><span>Pocket Casts</span></li><li aria-hidden="true"><img src="/media/icons/overcast.svg" alt="" width="22" height="22" loading="lazy"><span>Overcast</span></li><li aria-hidden="true"><img src="/media/icons/castro.svg" alt="" width="22" height="22" loading="lazy"><span>Castro</span></li><li aria-hidden="true"><img src="/media/icons/castbox.svg" alt="" width="22" height="22" loading="lazy"><span>Castbox</span></li><li aria-hidden="true"><img src="/media/icons/podcastaddict.svg" alt="" width="22" height="22" loading="lazy"><span>Podcast Addict</span></li></ul></div>
+  <div class="marq r2"><ul class="track"><li><img src="/media/icons/playerfm.svg" alt="" width="22" height="22" loading="lazy"><span>Player FM</span></li><li><img src="/media/icons/podcastindex.svg" alt="" width="22" height="22" loading="lazy"><span>Podcast Index</span></li><li><img src="/media/icons/radiopublic.svg" alt="" width="22" height="22" loading="lazy"><span>RadioPublic</span></li><li><img src="/media/icons/listennotes.png" alt="" width="22" height="22" loading="lazy"><span>Listen Notes</span></li><li><img src="/media/icons/podchaser.png" alt="" width="22" height="22" loading="lazy"><span>Podchaser</span></li><li><img src="/media/icons/goodpods.png" alt="" width="22" height="22" loading="lazy"><span>Goodpods</span></li><li><img src="/media/icons/fountain.png" alt="" width="22" height="22" loading="lazy"><span>Fountain</span></li><li><img src="/media/icons/podverse.png" alt="" width="22" height="22" loading="lazy"><span>Podverse</span></li><li><img src="/media/icons/snipd.png" alt="" width="22" height="22" loading="lazy"><span>Snipd</span></li><li><img src="/media/icons/audacy.png" alt="" width="22" height="22" loading="lazy"><span>Audacy</span></li><li><img src="/media/icons/jiosaavn.png" alt="" width="22" height="22" loading="lazy"><span>JioSaavn</span></li><li><img src="/media/icons/gaana.png" alt="" width="22" height="22" loading="lazy"><span>Gaana</span></li><li><img src="/media/icons/anghami.png" alt="" width="22" height="22" loading="lazy"><span>Anghami</span></li><li><img src="/media/icons/boomplay.png" alt="" width="22" height="22" loading="lazy"><span>Boomplay</span></li><li><img src="/media/icons/instagram.svg" alt="" width="22" height="22" loading="lazy"><span>Instagram</span></li><li><img src="/media/icons/tiktok.svg" alt="" width="22" height="22" loading="lazy"><span>TikTok</span></li><li><img src="/media/icons/facebook.svg" alt="" width="22" height="22" loading="lazy"><span>Facebook</span></li><li><img src="/media/icons/linkedin.svg" alt="" width="22" height="22" loading="lazy"><span>LinkedIn</span></li><li><img src="/media/icons/x.svg" alt="" width="22" height="22" loading="lazy"><span>X</span></li><li><img src="/media/icons/substack.svg" alt="" width="22" height="22" loading="lazy"><span>Substack</span></li><li><img src="/media/icons/reddit.svg" alt="" width="22" height="22" loading="lazy"><span>Reddit</span></li><li aria-hidden="true"><img src="/media/icons/playerfm.svg" alt="" width="22" height="22" loading="lazy"><span>Player FM</span></li><li aria-hidden="true"><img src="/media/icons/podcastindex.svg" alt="" width="22" height="22" loading="lazy"><span>Podcast Index</span></li><li aria-hidden="true"><img src="/media/icons/radiopublic.svg" alt="" width="22" height="22" loading="lazy"><span>RadioPublic</span></li><li aria-hidden="true"><img src="/media/icons/listennotes.png" alt="" width="22" height="22" loading="lazy"><span>Listen Notes</span></li><li aria-hidden="true"><img src="/media/icons/podchaser.png" alt="" width="22" height="22" loading="lazy"><span>Podchaser</span></li><li aria-hidden="true"><img src="/media/icons/goodpods.png" alt="" width="22" height="22" loading="lazy"><span>Goodpods</span></li><li aria-hidden="true"><img src="/media/icons/fountain.png" alt="" width="22" height="22" loading="lazy"><span>Fountain</span></li><li aria-hidden="true"><img src="/media/icons/podverse.png" alt="" width="22" height="22" loading="lazy"><span>Podverse</span></li><li aria-hidden="true"><img src="/media/icons/snipd.png" alt="" width="22" height="22" loading="lazy"><span>Snipd</span></li><li aria-hidden="true"><img src="/media/icons/audacy.png" alt="" width="22" height="22" loading="lazy"><span>Audacy</span></li><li aria-hidden="true"><img src="/media/icons/jiosaavn.png" alt="" width="22" height="22" loading="lazy"><span>JioSaavn</span></li><li aria-hidden="true"><img src="/media/icons/gaana.png" alt="" width="22" height="22" loading="lazy"><span>Gaana</span></li><li aria-hidden="true"><img src="/media/icons/anghami.png" alt="" width="22" height="22" loading="lazy"><span>Anghami</span></li><li aria-hidden="true"><img src="/media/icons/boomplay.png" alt="" width="22" height="22" loading="lazy"><span>Boomplay</span></li><li aria-hidden="true"><img src="/media/icons/instagram.svg" alt="" width="22" height="22" loading="lazy"><span>Instagram</span></li><li aria-hidden="true"><img src="/media/icons/tiktok.svg" alt="" width="22" height="22" loading="lazy"><span>TikTok</span></li><li aria-hidden="true"><img src="/media/icons/facebook.svg" alt="" width="22" height="22" loading="lazy"><span>Facebook</span></li><li aria-hidden="true"><img src="/media/icons/linkedin.svg" alt="" width="22" height="22" loading="lazy"><span>LinkedIn</span></li><li aria-hidden="true"><img src="/media/icons/x.svg" alt="" width="22" height="22" loading="lazy"><span>X</span></li><li aria-hidden="true"><img src="/media/icons/substack.svg" alt="" width="22" height="22" loading="lazy"><span>Substack</span></li><li aria-hidden="true"><img src="/media/icons/reddit.svg" alt="" width="22" height="22" loading="lazy"><span>Reddit</span></li></ul></div>
+</section>
+
+
+
+<section class="sec light" id="everything"><div class="wrap">
+  <div class="sec-h fade"><p class="eyebrow">After you stop recording</p><h2>Every tool your podcast needs.<br><span class="mute">All in one place.</span></h2><p>Most tools cover one piece: hosting, clips, writing or scheduling. Podcatcher was built to cover the whole podcast ecosystem, from the recording to the last post, so nothing gets lost between platforms.</p></div>
+  <div class="fx fade">
+
+    <button type="button" class="fx-c" data-open="m-upload" aria-haspopup="dialog">
+      <span class="fx-x" aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M10 2h4v4M14 2 9.5 6.5M6 14H2v-4M2 14l4.5-4.5"/></svg></span>
+      <h3>Upload once</h3><p>Drop in the episode. Video, audio, transcript and chapters all come out of that one file.</p>
+      <div class="ui ui-up" aria-hidden="true">
+        <div class="drop"><span>Drop your episode here</span></div>
+        <div class="file"><b>ep48-john-register.mov</b><small>18.4 GB · 4K · 53:24</small><i><s></s></i></div>
+        <ul><li><span>✓</span>Audio extracted</li><li><span>✓</span>Transcript · 9,412 words</li><li><span>✓</span>7 chapters found</li></ul>
+      </div>
+    </button>
+
+    <button type="button" class="fx-c" data-open="m-write" aria-haspopup="dialog">
+      <span class="fx-x" aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M10 2h4v4M14 2 9.5 6.5M6 14H2v-4M2 14l4.5-4.5"/></svg></span>
+      <h3>Titles that sound like you</h3><p>Titles, descriptions and chapters written from what was actually said. Pick one or write your own.</p>
+      <div class="ui ui-write" aria-hidden="true">
+        <div class="fld"><p><span>Title</span><em>✦ Suggest</em></p><div class="inp"><span class="type">Standing Tall After Amputation</span></div><div class="pick"><span>‹ 1 of 10 ›</span><b>✓</b><b>✕</b></div></div>
+        <div class="fld"><p><span>Description</span></p><i></i><i></i><i></i></div>
+        <div class="fld"><p><span>Chapters</span></p><i></i><i></i></div>
+      </div>
+    </button>
+
+    <button type="button" class="fx-c" data-open="m-publish" aria-haspopup="dialog">
+      <span class="fx-x" aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M10 2h4v4M14 2 9.5 6.5M6 14H2v-4M2 14l4.5-4.5"/></svg></span>
+      <h3>Publish everywhere</h3><p>YouTube, Spotify, Apple Podcasts and every app on RSS, as video and audio, in one click.</p>
+      <div class="ui ui-pub" aria-hidden="true">
+        <div class="r"><img src="/media/icons/youtube.svg" alt=""><b>YouTube</b><span class="st"><em>Queued</em><strong>Live</strong></span></div>
+        <div class="r"><img src="/media/icons/spotify.svg" alt=""><b>Spotify</b><span class="st"><em>Queued</em><strong>Live</strong></span></div>
+        <div class="r"><img src="/media/icons/applepodcasts.svg" alt=""><b>Apple Podcasts</b><span class="st"><em>Queued</em><strong>Live</strong></span></div>
+        <div class="r"><svg class="rss" viewBox="0 0 24 24" width="22" height="22"><rect width="24" height="24" rx="6" fill="#f26b1d"/><circle cx="7.5" cy="16.5" r="1.8" fill="#fff"/><path d="M6 11a7 7 0 0 1 7 7M6 6.5A11.5 11.5 0 0 1 17.5 18" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg><b>RSS · every app</b><span class="st"><em>Queued</em><strong>Live</strong></span></div>
+        <div class="go">Publish everywhere</div>
+      </div>
+    </button>
+
+    <button type="button" class="fx-c w4" data-open="m-clips" aria-haspopup="dialog">
+      <span class="fx-x" aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M10 2h4v4M14 2 9.5 6.5M6 14H2v-4M2 14l4.5-4.5"/></svg></span>
+      <h3>Clips that make sense on their own</h3><p>It finds the moments worth posting, cuts them into finished vertical clips and checks every one before you see it.</p>
+      <div class="ui ui-clips" aria-hidden="true">
+        <div class="ep"><span>Full episode · 53:24</span><div class="wave"><svg class="wv" viewBox="0 0 480 28" preserveAspectRatio="none"><rect x="0" y="7.1" width="2" height="13.8" rx="1"/><rect x="4" y="0.0" width="2" height="28.0" rx="1"/><rect x="8" y="0.4" width="2" height="27.1" rx="1"/><rect x="12" y="5.3" width="2" height="17.3" rx="1"/><rect x="16" y="2.7" width="2" height="22.6" rx="1"/><rect x="20" y="3.1" width="2" height="21.8" rx="1"/><rect x="24" y="0.9" width="2" height="26.2" rx="1"/><rect x="28" y="0.0" width="2" height="28.0" rx="1"/><rect x="32" y="6.7" width="2" height="14.5" rx="1"/><rect x="36" y="7.5" width="2" height="13.1" rx="1"/><rect x="40" y="0.0" width="2" height="28.0" rx="1"/><rect x="44" y="3.5" width="2" height="21.0" rx="1"/><rect x="48" y="0.4" width="2" height="27.1" rx="1"/><rect x="52" y="8.2" width="2" height="11.7" rx="1"/><rect x="56" y="4.1" width="2" height="19.7" rx="1"/><rect x="60" y="1.9" width="2" height="24.1" rx="1"/><rect x="64" y="6.7" width="2" height="14.5" rx="1"/><rect x="68" y="1.0" width="2" height="25.9" rx="1"/><rect x="72" y="2.0" width="2" height="23.9" rx="1"/><rect x="76" y="9.3" width="2" height="9.5" rx="1"/><rect x="80" y="9.6" width="2" height="8.8" rx="1"/><rect x="84" y="6.5" width="2" height="15.0" rx="1"/><rect x="88" y="4.7" width="2" height="18.6" rx="1"/><rect x="92" y="8.6" width="2" height="10.8" rx="1"/><rect x="96" y="9.9" width="2" height="8.1" rx="1"/><rect x="100" y="9.5" width="2" height="9.1" rx="1"/><rect x="104" y="11.6" width="2" height="4.9" rx="1"/><rect x="108" y="10.7" width="2" height="6.6" rx="1"/><rect x="112" y="9.3" width="2" height="9.5" rx="1"/><rect x="116" y="8.4" width="2" height="11.2" rx="1"/><rect x="120" y="9.3" width="2" height="9.4" rx="1"/><rect x="124" y="8.9" width="2" height="10.3" rx="1"/><rect x="128" y="8.5" width="2" height="10.9" rx="1"/><rect x="132" y="6.4" width="2" height="15.2" rx="1"/><rect x="136" y="7.2" width="2" height="13.6" rx="1"/><rect x="140" y="9.0" width="2" height="10.0" rx="1"/><rect x="144" y="1.8" width="2" height="24.4" rx="1"/><rect x="148" y="3.8" width="2" height="20.5" rx="1"/><rect x="152" y="2.6" width="2" height="22.8" rx="1"/><rect x="156" y="6.5" width="2" height="14.9" rx="1"/><rect x="160" y="0.0" width="2" height="28.0" rx="1"/><rect x="164" y="0.0" width="2" height="28.0" rx="1"/><rect x="168" y="6.7" width="2" height="14.7" rx="1"/><rect x="172" y="4.4" width="2" height="19.3" rx="1"/><rect x="176" y="0.2" width="2" height="27.6" rx="1"/><rect x="180" y="0.2" width="2" height="27.5" rx="1"/><rect x="184" y="0.0" width="2" height="28.0" rx="1"/><rect x="188" y="3.3" width="2" height="21.4" rx="1"/><rect x="192" y="0.0" width="2" height="28.0" rx="1"/><rect x="196" y="1.0" width="2" height="26.1" rx="1"/><rect x="200" y="4.9" width="2" height="18.2" rx="1"/><rect x="204" y="2.3" width="2" height="23.5" rx="1"/><rect x="208" y="0.0" width="2" height="28.0" rx="1"/><rect x="212" y="0.5" width="2" height="27.0" rx="1"/><rect x="216" y="4.0" width="2" height="19.9" rx="1"/><rect x="220" y="3.7" width="2" height="20.6" rx="1"/><rect x="224" y="8.8" width="2" height="10.5" rx="1"/><rect x="228" y="7.4" width="2" height="13.2" rx="1"/><rect x="232" y="3.7" width="2" height="20.7" rx="1"/><rect x="236" y="7.0" width="2" height="14.0" rx="1"/><rect x="240" y="9.0" width="2" height="9.9" rx="1"/><rect x="244" y="7.2" width="2" height="13.6" rx="1"/><rect x="248" y="7.0" width="2" height="14.0" rx="1"/><rect x="252" y="7.8" width="2" height="12.3" rx="1"/><rect x="256" y="9.8" width="2" height="8.3" rx="1"/><rect x="260" y="10.1" width="2" height="7.7" rx="1"/><rect x="264" y="9.4" width="2" height="9.3" rx="1"/><rect x="268" y="7.5" width="2" height="13.0" rx="1"/><rect x="272" y="8.1" width="2" height="11.8" rx="1"/><rect x="276" y="8.2" width="2" height="11.5" rx="1"/><rect x="280" y="7.1" width="2" height="13.8" rx="1"/><rect x="284" y="9.7" width="2" height="8.6" rx="1"/><rect x="288" y="9.3" width="2" height="9.4" rx="1"/><rect x="292" y="3.9" width="2" height="20.2" rx="1"/><rect x="296" y="1.0" width="2" height="25.9" rx="1"/><rect x="300" y="3.8" width="2" height="20.5" rx="1"/><rect x="304" y="5.1" width="2" height="17.8" rx="1"/><rect x="308" y="6.8" width="2" height="14.3" rx="1"/><rect x="312" y="3.4" width="2" height="21.1" rx="1"/><rect x="316" y="0.0" width="2" height="28.0" rx="1"/><rect x="320" y="0.2" width="2" height="27.6" rx="1"/><rect x="324" y="2.3" width="2" height="23.3" rx="1"/><rect x="328" y="0.0" width="2" height="28.0" rx="1"/><rect x="332" y="5.3" width="2" height="17.4" rx="1"/><rect x="336" y="2.3" width="2" height="23.4" rx="1"/><rect x="340" y="0.0" width="2" height="28.0" rx="1"/><rect x="344" y="1.7" width="2" height="24.6" rx="1"/><rect x="348" y="3.0" width="2" height="21.9" rx="1"/><rect x="352" y="5.1" width="2" height="17.8" rx="1"/><rect x="356" y="2.5" width="2" height="23.1" rx="1"/><rect x="360" y="0.0" width="2" height="28.0" rx="1"/><rect x="364" y="8.2" width="2" height="11.6" rx="1"/><rect x="368" y="1.2" width="2" height="25.6" rx="1"/><rect x="372" y="1.3" width="2" height="25.3" rx="1"/><rect x="376" y="1.3" width="2" height="25.4" rx="1"/><rect x="380" y="3.1" width="2" height="21.8" rx="1"/><rect x="384" y="3.1" width="2" height="21.7" rx="1"/><rect x="388" y="5.9" width="2" height="16.2" rx="1"/><rect x="392" y="6.1" width="2" height="15.7" rx="1"/><rect x="396" y="7.6" width="2" height="12.9" rx="1"/><rect x="400" y="10.2" width="2" height="7.5" rx="1"/><rect x="404" y="6.3" width="2" height="15.3" rx="1"/><rect x="408" y="8.5" width="2" height="10.9" rx="1"/><rect x="412" y="10.7" width="2" height="6.6" rx="1"/><rect x="416" y="9.8" width="2" height="8.4" rx="1"/><rect x="420" y="9.3" width="2" height="9.4" rx="1"/><rect x="424" y="9.3" width="2" height="9.3" rx="1"/><rect x="428" y="8.9" width="2" height="10.3" rx="1"/><rect x="432" y="7.2" width="2" height="13.6" rx="1"/><rect x="436" y="6.1" width="2" height="15.8" rx="1"/><rect x="440" y="5.6" width="2" height="16.9" rx="1"/><rect x="444" y="6.1" width="2" height="15.7" rx="1"/><rect x="448" y="9.0" width="2" height="9.9" rx="1"/><rect x="452" y="7.1" width="2" height="13.8" rx="1"/><rect x="456" y="7.2" width="2" height="13.5" rx="1"/><rect x="460" y="3.3" width="2" height="21.5" rx="1"/><rect x="464" y="0.3" width="2" height="27.4" rx="1"/><rect x="468" y="0.5" width="2" height="27.0" rx="1"/><rect x="472" y="0.2" width="2" height="27.7" rx="1"/><rect x="476" y="0.0" width="2" height="28.0" rx="1"/></svg><i style="left:12.6%;width:2.6%"></i><i style="left:75.9%;width:2.6%"></i><i style="left:78.4%;width:3%"></i><i style="left:87.1%;width:2.6%"></i></div></div>
+        <div class="row">
+          <div class="t"><i class="rend"></i><b>My Son Created a New Normal</b><small>1:00 · from 6:43</small><em>Rendering</em></div>
+          <div class="t"><i style="background-image:url(/media/john/clip-fear-story.jpg)"></i><b>Fear Is a Story You Make Up</b><small>0:47 · from 40:32</small><em>QC passed</em></div>
+          <div class="t"><i style="background-image:url(/media/john/clip-fear-soldiers.jpg)"></i><b>Soldiers Forget How to Fear</b><small>1:35 · from 41:52</small><em>QC passed</em></div>
+          <div class="t"><i style="background-image:url(/media/john/clip-trigger.jpg)"></i><b>Pull a Trigger, No Way Back</b><small>0:47 · from 46:31</small><em>QC passed</em></div>
+        </div>
+      </div>
+    </button>
+
+    <button type="button" class="fx-c" data-open="m-trailer" aria-haspopup="dialog">
+      <span class="fx-x" aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M10 2h4v4M14 2 9.5 6.5M6 14H2v-4M2 14l4.5-4.5"/></svg></span>
+      <h3>A trailer for every episode</h3><p>A cold open cut from the best moments, in 16:9 and 9:16, ready on day one.</p>
+      <div class="ui ui-trailer" aria-hidden="true">
+        <div class="pv" style="background-image:url(/media/john/trailer-169.jpg)"><span>Cold open · 1:32</span></div>
+        <div class="tl"><div class="trk v"><i style="flex:1.2"></i><i style="flex:.7"></i><i style="flex:1.6"></i><i style="flex:.9"></i><i style="flex:1.3"></i><i style="flex:.6"></i></div><div class="trk a"><svg class="wv" viewBox="0 0 280 22" preserveAspectRatio="none"><rect x="0" y="5.2" width="2" height="11.6" rx="1"/><rect x="4" y="5.8" width="2" height="10.4" rx="1"/><rect x="8" y="3.3" width="2" height="15.4" rx="1"/><rect x="12" y="4.9" width="2" height="12.1" rx="1"/><rect x="16" y="5.5" width="2" height="10.9" rx="1"/><rect x="20" y="2.7" width="2" height="16.5" rx="1"/><rect x="24" y="0.0" width="2" height="22.0" rx="1"/><rect x="28" y="0.0" width="2" height="22.0" rx="1"/><rect x="32" y="0.3" width="2" height="21.4" rx="1"/><rect x="36" y="4.8" width="2" height="12.3" rx="1"/><rect x="40" y="3.0" width="2" height="16.1" rx="1"/><rect x="44" y="5.3" width="2" height="11.5" rx="1"/><rect x="48" y="6.4" width="2" height="9.2" rx="1"/><rect x="52" y="7.2" width="2" height="7.5" rx="1"/><rect x="56" y="7.2" width="2" height="7.6" rx="1"/><rect x="60" y="5.0" width="2" height="12.0" rx="1"/><rect x="64" y="6.4" width="2" height="9.1" rx="1"/><rect x="68" y="6.3" width="2" height="9.4" rx="1"/><rect x="72" y="5.3" width="2" height="11.4" rx="1"/><rect x="76" y="7.2" width="2" height="7.6" rx="1"/><rect x="80" y="6.0" width="2" height="9.9" rx="1"/><rect x="84" y="3.5" width="2" height="14.9" rx="1"/><rect x="88" y="2.1" width="2" height="17.7" rx="1"/><rect x="92" y="0.6" width="2" height="20.8" rx="1"/><rect x="96" y="0.0" width="2" height="22.0" rx="1"/><rect x="100" y="5.6" width="2" height="10.8" rx="1"/><rect x="104" y="1.2" width="2" height="19.5" rx="1"/><rect x="108" y="0.5" width="2" height="20.9" rx="1"/><rect x="112" y="1.9" width="2" height="18.2" rx="1"/><rect x="116" y="4.7" width="2" height="12.7" rx="1"/><rect x="120" y="2.4" width="2" height="17.1" rx="1"/><rect x="124" y="5.7" width="2" height="10.6" rx="1"/><rect x="128" y="0.0" width="2" height="22.0" rx="1"/><rect x="132" y="1.0" width="2" height="20.1" rx="1"/><rect x="136" y="3.7" width="2" height="14.5" rx="1"/><rect x="140" y="5.9" width="2" height="10.3" rx="1"/><rect x="144" y="3.4" width="2" height="15.3" rx="1"/><rect x="148" y="5.9" width="2" height="10.2" rx="1"/><rect x="152" y="5.6" width="2" height="10.7" rx="1"/><rect x="156" y="6.8" width="2" height="8.4" rx="1"/><rect x="160" y="7.0" width="2" height="8.1" rx="1"/><rect x="164" y="6.6" width="2" height="8.9" rx="1"/><rect x="168" y="4.9" width="2" height="12.2" rx="1"/><rect x="172" y="5.1" width="2" height="11.8" rx="1"/><rect x="176" y="6.2" width="2" height="9.6" rx="1"/><rect x="180" y="4.8" width="2" height="12.4" rx="1"/><rect x="184" y="0.7" width="2" height="20.7" rx="1"/><rect x="188" y="6.0" width="2" height="9.9" rx="1"/><rect x="192" y="5.8" width="2" height="10.3" rx="1"/><rect x="196" y="1.0" width="2" height="20.0" rx="1"/><rect x="200" y="3.7" width="2" height="14.5" rx="1"/><rect x="204" y="1.7" width="2" height="18.7" rx="1"/><rect x="208" y="2.3" width="2" height="17.3" rx="1"/><rect x="212" y="3.6" width="2" height="14.8" rx="1"/><rect x="216" y="0.0" width="2" height="22.0" rx="1"/><rect x="220" y="5.3" width="2" height="11.4" rx="1"/><rect x="224" y="4.3" width="2" height="13.5" rx="1"/><rect x="228" y="6.1" width="2" height="9.7" rx="1"/><rect x="232" y="4.3" width="2" height="13.4" rx="1"/><rect x="236" y="6.8" width="2" height="8.4" rx="1"/><rect x="240" y="7.1" width="2" height="7.7" rx="1"/><rect x="244" y="6.5" width="2" height="8.9" rx="1"/><rect x="248" y="8.0" width="2" height="5.9" rx="1"/><rect x="252" y="6.4" width="2" height="9.1" rx="1"/><rect x="256" y="4.0" width="2" height="14.0" rx="1"/><rect x="260" y="7.3" width="2" height="7.5" rx="1"/><rect x="264" y="7.0" width="2" height="7.9" rx="1"/><rect x="268" y="5.6" width="2" height="10.9" rx="1"/><rect x="272" y="1.3" width="2" height="19.3" rx="1"/><rect x="276" y="1.9" width="2" height="18.2" rx="1"/></svg></div><b class="ph"></b></div>
+      </div>
+    </button>
+
+    <button type="button" class="fx-c" data-open="m-calendar" aria-haspopup="dialog">
+      <span class="fx-x" aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M10 2h4v4M14 2 9.5 6.5M6 14H2v-4M2 14l4.5-4.5"/></svg></span>
+      <h3>A calendar you just approve</h3><p>Clips and posts land on the best days and times. Nothing goes out without your OK.</p>
+      <div class="ui ui-cal" aria-hidden="true">
+        <div class="wk"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
+        <div class="days"><div></div><div><p style="--k:0"><i style="background-image:url(/media/john/clip-trigger.jpg)"></i>7:30p</p></div><div><p style="--k:1"><i style="background-image:url(/media/john/clip-fear-story.jpg)"></i>6:30p</p></div><div></div><div><p style="--k:2"><i style="background-image:url(/media/john/clip-fear-soldiers.jpg)"></i>6:30p</p></div><div></div><div><p style="--k:3"><i style="background-image:url(/media/john/trailer-916.jpg)"></i>10:00a</p></div></div>
+        <div class="ap"><span>4 posts this week</span><b>Approve week</b></div>
+      </div>
+    </button>
+
+    <button type="button" class="fx-c w4" data-open="m-analytics" aria-haspopup="dialog">
+      <span class="fx-x" aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M10 2h4v4M14 2 9.5 6.5M6 14H2v-4M2 14l4.5-4.5"/></svg></span>
+      <h3>Analytics across every platform</h3><p>Plays from YouTube, Spotify and Apple Podcasts counted the same way, in one dashboard.</p>
+      <div class="ui ui-ana" aria-hidden="true">
+        <div class="kpi"><div class="k1"><small>Plays</small><b>50.3k</b><span>YouTube 48.6k · Spotify 1.4k · Apple 278</span></div><div><small>Plays per episode</small><b>333</b><span>Across 151 episodes</span></div><div><small>Audience</small><b>1.6k</b><span>124 returning</span></div></div>
+        <div class="ch"><p><span>Performance</span><em><u>7d</u><u class="on">28d</u><u>90d</u></em></p><svg class="cv" viewBox="0 0 400 100" preserveAspectRatio="none"><path class="g" d="M0 92 H400"/><path class="g" d="M0 50.0 H400"/><path class="l2" pathLength="1" d="M0.0 81.5 L17.4 79.4 L34.8 80.5 L52.2 77.3 L69.6 78.3 L87.0 76.2 L104.3 77.3 L121.7 78.3 L139.1 75.2 L156.5 76.2 L173.9 74.2 L191.3 68.9 L208.7 70.0 L226.1 66.8 L243.5 65.8 L260.9 66.8 L278.3 62.6 L295.7 60.5 L313.0 61.5 L330.4 62.6 L347.8 60.5 L365.2 63.6 L382.6 61.5 L400.0 70.0"/><path class="l1" pathLength="1" d="M0.0 68.9 L17.4 65.8 L34.8 66.8 L52.2 60.5 L69.6 62.6 L87.0 57.4 L104.3 59.4 L121.7 61.5 L139.1 54.2 L156.5 56.3 L173.9 52.1 L191.3 37.4 L208.7 40.5 L226.1 34.2 L243.5 29.0 L260.9 31.1 L278.3 22.7 L295.7 16.4 L313.0 18.5 L330.4 20.6 L347.8 17.5 L365.2 25.9 L382.6 19.5 L400.0 42.6"/></svg></div>
+      </div>
+    </button>
+
+  </div>
+</div></section>
+<dialog class="modal fxm" id="m-upload" aria-labelledby="m-upload-h"><div class="mbody">
+  <button class="mclose" type="button" aria-label="Close">×</button>
+  <header class="mh"><h3 id="m-upload-h">Upload it once.<br><span class="mute">Everything else starts from that file.</span></h3><p>Drop in the full episode straight from your camera, editor or recording platform. Podcatcher pulls the audio, writes a transcript with every word timed, finds the chapters and gets to work on everything else.</p></header>
+  <div class="mcol">
+    <div class="aw"><div class="aw-bar" aria-hidden="true"><img src="/logo.png" alt=""><nav><u>Dashboard</u><u class="on">Episodes</u><u>Social</u></nav><span>+ Create</span><i></i></div><div class="aw-b">
+      <p class="crumb">← Episodes</p><h5>New episode</h5>
+      <div class="card"><div class="upl"><b>ep48-john-register.mov</b><small>18.4 GB · 3840×2160 · 53:24</small><i><s style="width:100%"></s></i></div>
+        <ul class="steps"><li class="ok">Uploaded</li><li class="ok">Audio extracted · 48 kHz</li><li class="ok">Transcript · 9,412 words</li><li class="ok">7 chapters found</li><li class="run">Picking thumbnail frames</li><li>Finding clip moments</li></ul></div>
+    </div></div>
+    <div class="fpanel"><p class="fpanel-h">Transcript</p>
+      <div class="txl"><small>06:43</small><b>John</b><p>My son was the one who showed me. He just treated it like the new normal.</p></div>
+      <div class="txl"><small>06:58</small><b>Rami</b><p>So it wasn't you deciding to move on, it was him?</p></div>
+      <div class="txl"><small>07:04</small><b>John</b><p>He didn't know any different. And that changed everything for me.</p></div>
+      <div class="fpanel-f"><span>Export</span><u>SRT</u><u>VTT</u><u>TXT</u></div>
+    </div>
+  </div>
+  <div class="m3">
+    <div><svg class="mi" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg><h4>Any file, any setup</h4><p>One wide camera, a full multicam, or a Zoom or Riverside export. Upload the finished episode and it works from there.</p><p>Your original stays at full quality.</p></div>
+    <div><svg class="mi" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 11h16M4 16h10"/></svg><h4>A transcript you can use</h4><p>Every word is timed and every speaker is named, so clips, captions and chapters all line up with what was actually said.</p><p>Copy it, export it, or search it.</p></div>
+    <div><svg class="mi" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7l9-4 9 4-9 4-9-4zM3 7v10l9 4 9-4V7M12 11v10"/></svg><h4>One home for the episode</h4><p>The episode, its clips, the trailer, thumbnails and every version live in one place. No hard drives, no shared folders.</p></div>
+  </div>
+  <div class="mfaq"><h4>Questions</h4>
+    <details><summary>What do I upload?</summary><p>The finished episode as a video file, the same one you'd put on YouTube. Podcatcher makes the audio version, the transcript and everything else from it.</p></details>
+    <details><summary>Do I need separate camera angles?</summary><p>No. A single wide shot works, and so does a multicam edit. Clips are framed on whoever is talking either way.</p></details>
+    <details><summary>Is my original file changed?</summary><p>No. The original is kept as you uploaded it. Every clip, trailer and audio file is made from it.</p></details>
+  </div>
+</div></dialog>
+
+<dialog class="modal fxm" id="m-write" aria-labelledby="m-write-h"><div class="mbody">
+  <button class="mclose" type="button" aria-label="Close">×</button>
+  <header class="mh"><h3 id="m-write-h">Write it yourself.<br><span class="mute">Or let it draft in your voice.</span></h3><p>Titles, descriptions and chapters for every platform, written from what was actually said in the episode and trained on the way your show already writes. Hit suggest and it sounds like you wrote it.</p></header>
+  <div class="mcol">
+    <div class="aw"><div class="aw-bar" aria-hidden="true"><img src="/logo.png" alt=""><nav><u>Dashboard</u><u class="on">Episodes</u><u>Social</u></nav><span>+ Create</span><i></i></div><div class="aw-b">
+      <p class="crumb">← Back</p><h5>Standing Tall After Amputation | Talk2Rami feat. John Register</h5>
+      <div class="tabs2"><u class="on">Details</u><u>Analytics</u><u>Content</u><u>Interaction</u></div>
+      <div class="card"><p class="lab">Title <em>✦ Suggest</em></p><div class="in">Standing Tall After Amputation | Talk2Rami feat. John Register</div><small class="cnt">62 / 200</small>
+        <p class="lab">Description</p><div class="in tall">What would you do if everything you'd worked for changed overnight, and the only way forward meant letting go of the life you had before?<br><br>Today I'm talking to John Register, Paralympic silver medalist, U.S. Army veteran and author…</div>
+        <p class="lab">Chapters</p><div class="chap"><span>0:00</span><b>Intro</b><span>6:43</span><b>My son created a new normal</b><span>11:47</span><b>Grieving your old self</b><span>40:32</span><b>Fear is a story you make up</b></div></div>
+    </div></div>
+    <div class="fpanel"><p class="fpanel-h">Custom title</p><p class="fpanel-s">Give each platform its own title, or keep one everywhere.</p>
+      <div class="pl on"><p><img src="/media/icons/youtube.svg" alt="">YouTube<i class="tg on"></i></p><b>The Day I Lost My Leg Was the Day I Found My Life</b><small>‹ 2 of 10 › <span>✓ ✕</span></small><em>✦ 10 titles written from the transcript</em></div>
+      <div class="pl"><p><img src="/media/icons/spotify.svg" alt="">Spotify<i class="tg"></i></p></div>
+      <div class="pl"><p><svg class="rss" viewBox="0 0 24 24" width="22" height="22"><rect width="24" height="24" rx="6" fill="#f26b1d"/><circle cx="7.5" cy="16.5" r="1.8" fill="#fff"/><path d="M6 11a7 7 0 0 1 7 7M6 6.5A11.5 11.5 0 0 1 17.5 18" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>RSS feed<i class="tg"></i></p></div>
+    </div>
+  </div>
+  <div class="m3">
+    <div><svg class="mi" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4"/></svg><h4>Fully yours to change</h4><p>Write the title, description and chapters once and they go to every platform. Need a different title for YouTube? Override it there.</p><p>Season, episode number and every RSS field are in there too.</p></div>
+    <div><svg class="mi" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 11h16M4 16h10"/></svg><h4>Written from the episode</h4><p>Everything starts from the transcript, so the copy is about what was actually said, not a guess from the title.</p><p>Chapters are found on their own, with timestamps.</p></div>
+    <div><svg class="mi" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M18 6l-2.5 2.5M8.5 15.5 6 18"/></svg><h4>Sounds like your show</h4><p>It learns from the titles and descriptions you've already published. Generate ten, pick one, tweak a word.</p><p>Your title, thumbnail and clips each say something different, so nothing repeats.</p></div>
+  </div>
+  <div class="mfaq"><h4>Questions</h4>
+    <details><summary>Can I write everything myself?</summary><p>Yes. Suggestions are there when you want them. Every field is a normal text box you can type into.</p></details>
+    <details><summary>Can YouTube and Spotify have different titles?</summary><p>Yes. Turn on a custom title for any platform and it gets its own.</p></details>
+    <details><summary>Does it make chapters?</summary><p>Yes. Chapters are pulled from the transcript with timestamps, and you can rename, move or delete any of them.</p></details>
+  </div>
+</div></dialog>
+
+<dialog class="modal fxm" id="m-publish" aria-labelledby="m-publish-h"><div class="mbody">
+  <button class="mclose" type="button" aria-label="Close">×</button>
+  <header class="mh"><h3 id="m-publish-h">One click.<br><span class="mute">Live everywhere.</span></h3><p>Podcatcher publishes the episode to YouTube as video and to Spotify, Apple Podcasts and every other app through your RSS feed, with the right file, title, description and chapters for each. You never upload the same episode three times again.</p></header>
+  <div class="mcol">
+    <div class="aw"><div class="aw-bar" aria-hidden="true"><img src="/logo.png" alt=""><nav><u>Dashboard</u><u class="on">Episodes</u><u>Social</u></nav><span>+ Create</span><i></i></div><div class="aw-b">
+      <p class="crumb">← Back</p><h5>Standing Tall After Amputation | Talk2Rami feat. John Register</h5>
+      <div class="tabs2"><u class="on">Details</u><u>Analytics</u><u>Content</u><u>Interaction</u></div>
+      <div class="split"><div class="card dark"><p class="lab">Customize this episode</p><div class="seg2"><u class="on">Full</u><u>Trailer</u><u>Bonus</u></div><div class="two"><div><small>Season</small><span>—</span></div><div><small>Episode</small><span>—</span></div></div></div>
+        <div class="card"><p class="lab">Publish</p><div class="live">✓ Live everywhere</div>
+          <div class="prow"><img src="/media/icons/youtube.svg" alt=""><b>YouTube</b><span>✓ Live · view</span></div>
+          <div class="prow"><img src="/media/icons/spotify.svg" alt=""><b>Spotify</b><span>✓ Live · view</span></div>
+          <div class="prow"><img src="/media/icons/applepodcasts.svg" alt=""><b>Apple Podcasts</b><span>✓ Live · view</span></div>
+          <div class="prow"><svg class="rss" viewBox="0 0 24 24" width="22" height="22"><rect width="24" height="24" rx="6" fill="#f26b1d"/><circle cx="7.5" cy="16.5" r="1.8" fill="#fff"/><path d="M6 11a7 7 0 0 1 7 7M6 6.5A11.5 11.5 0 0 1 17.5 18" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg><b>RSS feed</b><span>✓ Live · view</span></div></div></div>
+    </div></div>
+    <div class="fpanel"><p class="fpanel-h">Schedule</p><p class="fpanel-s">Go live now, or pick a time.</p>
+      <div class="sch"><div><small>Date</small><span>Tue, Dec 8</span></div><div><small>Time</small><span>6:00 AM</span></div></div><div class="sch"><div class="wide"><small>Time zone</small><span>Eastern · New York</span></div></div>
+      <div class="fpanel-go">Schedule for Tue 6:00 AM</div>
+    </div>
+  </div>
+  <div class="m3">
+    <div><svg class="mi" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><h4>Every platform</h4><p>YouTube gets the video. Spotify, Apple Podcasts and every other app get it through your RSS feed. One feed, one place to change it.</p></div>
+    <div><svg class="mi" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h2M7 8v8M11 5v14M15 9v6M19 11v2"/></svg><h4>Video and audio from one file</h4><p>The audio version is made from your video, so listeners and viewers get the same episode on the same day.</p></div>
+    <div><svg class="mi" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><h4>Now or later</h4><p>Publish right away or schedule it for the morning your audience wakes up. Change a title after it's live and it updates everywhere.</p></div>
+  </div>
+  <div class="mfaq"><h4>Questions</h4>
+    <details><summary>Where does the video go, and where does the audio go?</summary><p>Video goes to YouTube. Spotify, Apple Podcasts and other apps get it through your RSS feed.</p></details>
+    <details><summary>Can I publish to just one platform?</summary><p>Yes. Turn any platform off for that episode and it's skipped.</p></details>
+    <details><summary>Can I edit an episode after it's live?</summary><p>Titles, descriptions, chapters and thumbnails can be changed any time and update on each platform.</p></details>
+  </div>
+</div></dialog>
+
+<dialog class="modal fxm" id="m-clips" aria-labelledby="m-clips-h"><div class="mbody">
+  <button class="mclose" type="button" aria-label="Close">×</button>
+  <header class="mh"><h3 id="m-clips-h">Clips that make sense<br><span class="mute">to someone who never heard the episode.</span></h3><p>Podcatcher reads the whole conversation, finds the moments with a hook, a turn and a payoff, and cuts them into finished vertical clips for Shorts, Reels and TikTok. Framed on whoever is talking, captioned in your style and checked before you ever see them.</p></header>
+  <div class="mcol">
+    <div class="aw"><div class="aw-bar" aria-hidden="true"><img src="/logo.png" alt=""><nav><u>Dashboard</u><u class="on">Episodes</u><u>Social</u></nav><span>+ Create</span><i></i></div><div class="aw-b">
+      <p class="crumb">← Back</p><h5>Standing Tall After Amputation | Talk2Rami feat. John Register</h5>
+      <div class="tabs2"><u>Details</u><u>Analytics</u><u class="on">Content</u><u>Interaction</u></div>
+      <p class="lab">Vertical <small>· 6 clips</small></p>
+      <div class="ctiles">
+        <div><i style="background-image:url(/media/john/clip-trigger.jpg)"></i><b>Pull a Trigger, No Way Back</b><small>0:47 · from 46:31</small><em>QC passed</em><u>Send to Social</u></div>
+        <div><i style="background-image:url(/media/john/clip-fear-soldiers.jpg)"></i><b>Soldiers Forget How to Fear</b><small>1:35 · from 41:52</small><em>QC passed</em><u>Send to Social</u></div>
+        <div><i style="background-image:url(/media/john/clip-fear-story.jpg)"></i><b>Fear Is a Story You Make Up</b><small>0:47 · from 40:32</small><em>QC passed</em><u>Send to Social</u></div>
+        <div><i class="rend"></i><b>My Son Created a New Normal</b><small>1:00 · from 6:43</small><em>QC passed</em><u>Send to Social</u></div>
+      </div>
+    </div></div>
+    <div class="fpanel"><p class="fpanel-h">Clip</p><p class="fpanel-s">Pull a Trigger, No Way Back</p>
+      <p class="lab">Captions</p><div class="seg2 lt"><u class="on">Minimal</u><u>Editorial</u><u>Karaoke</u><u>Hormozi</u></div>
+      <p class="lab">Checks</p><ul class="chk"><li>No words cut off at either end</li><li>Faces inside the frame on every shot</li><li>Captions clear of the app buttons</li><li>Makes sense without the episode</li></ul>
+    </div>
+  </div>
+  <div class="m3">
+    <div><svg class="mi" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M18 6l-2.5 2.5M8.5 15.5 6 18"/></svg><h4>Moments that stand alone</h4><p>Every clip has a hook, the context it needs and a payoff. No starting mid-sentence, no ending on "and so".</p></div>
+    <div><svg class="mi" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><circle cx="12" cy="11" r="3"/></svg><h4>Framed on whoever's talking</h4><p>Faces are tracked shot by shot, so the speaker stays in frame through every camera change, with no stray frames at the cuts.</p></div>
+    <div><svg class="mi" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 11h16M4 16h10"/></svg><h4>Captions in your brand</h4><p>Pick a caption style once in your brand kit and every clip follows it. Word timing comes from the transcript, so captions land on the word.</p></div>
+  </div>
+  <div class="mfaq"><h4>Questions</h4>
+    <details><summary>How many clips do I get?</summary><p>Every strong moment in the episode becomes a candidate. You choose which ones go out.</p></details>
+    <details><summary>Can I change a clip?</summary><p>Yes. Change the caption style, the hook line or the start and end, and it re-renders.</p></details>
+    <details><summary>Does anything post on its own?</summary><p>No. Clips you send to Social land as drafts. Posting is always your click.</p></details>
+  </div>
+</div></dialog>
+
+<dialog class="modal fxm" id="m-trailer" aria-labelledby="m-trailer-h"><div class="mbody">
+  <button class="mclose" type="button" aria-label="Close">×</button>
+  <header class="mh"><h3 id="m-trailer-h">A trailer for every episode.<br><span class="mute">Without opening an editor.</span></h3><p>A cold open built from the strongest moments of the episode, cut to music on the beat, in 16:9 for YouTube and 9:16 for everything else. It's ready the same day as the episode.</p></header>
+  <div class="mcol">
+    <div class="aw"><div class="aw-bar" aria-hidden="true"><img src="/logo.png" alt=""><nav><u>Dashboard</u><u class="on">Episodes</u><u>Social</u></nav><span>+ Create</span><i></i></div><div class="aw-b">
+      <p class="crumb">← Back</p><h5>Standing Tall After Amputation | Talk2Rami feat. John Register</h5>
+      <div class="tabs2"><u>Details</u><u>Analytics</u><u class="on">Content</u><u>Interaction</u></div>
+      <p class="lab">Trailer <small>· 16:9 + 9:16</small></p>
+      <div class="trl"><i style="background-image:url(/media/john/trailer-169.jpg)"></i><div><small>Cold open · 16:9</small><b>John Register · cold open</b><dl><dt>Length</dt><dd>1:32</dd><dt>Size</dt><dd>1920×1080</dd><dt>Version</dt><dd>v9</dd></dl><em>Approved</em></div></div>
+    </div></div>
+    <div class="fpanel wide"><p class="fpanel-h">Timeline</p>
+      <div class="tl2"><p><small>Video</small><span><i style="flex:1.2"></i><i style="flex:.7"></i><i style="flex:1.6"></i><i style="flex:.9"></i><i style="flex:1.3"></i><i style="flex:.6"></i></span></p><p><small>Music</small><span class="mus"><svg class="wv" viewBox="0 0 280 22" preserveAspectRatio="none"><rect x="0" y="5.2" width="2" height="11.6" rx="1"/><rect x="4" y="5.8" width="2" height="10.4" rx="1"/><rect x="8" y="3.3" width="2" height="15.4" rx="1"/><rect x="12" y="4.9" width="2" height="12.1" rx="1"/><rect x="16" y="5.5" width="2" height="10.9" rx="1"/><rect x="20" y="2.7" width="2" height="16.5" rx="1"/><rect x="24" y="0.0" width="2" height="22.0" rx="1"/><rect x="28" y="0.0" width="2" height="22.0" rx="1"/><rect x="32" y="0.3" width="2" height="21.4" rx="1"/><rect x="36" y="4.8" width="2" height="12.3" rx="1"/><rect x="40" y="3.0" width="2" height="16.1" rx="1"/><rect x="44" y="5.3" width="2" height="11.5" rx="1"/><rect x="48" y="6.4" width="2" height="9.2" rx="1"/><rect x="52" y="7.2" width="2" height="7.5" rx="1"/><rect x="56" y="7.2" width="2" height="7.6" rx="1"/><rect x="60" y="5.0" width="2" height="12.0" rx="1"/><rect x="64" y="6.4" width="2" height="9.1" rx="1"/><rect x="68" y="6.3" width="2" height="9.4" rx="1"/><rect x="72" y="5.3" width="2" height="11.4" rx="1"/><rect x="76" y="7.2" width="2" height="7.6" rx="1"/><rect x="80" y="6.0" width="2" height="9.9" rx="1"/><rect x="84" y="3.5" width="2" height="14.9" rx="1"/><rect x="88" y="2.1" width="2" height="17.7" rx="1"/><rect x="92" y="0.6" width="2" height="20.8" rx="1"/><rect x="96" y="0.0" width="2" height="22.0" rx="1"/><rect x="100" y="5.6" width="2" height="10.8" rx="1"/><rect x="104" y="1.2" width="2" height="19.5" rx="1"/><rect x="108" y="0.5" width="2" height="20.9" rx="1"/><rect x="112" y="1.9" width="2" height="18.2" rx="1"/><rect x="116" y="4.7" width="2" height="12.7" rx="1"/><rect x="120" y="2.4" width="2" height="17.1" rx="1"/><rect x="124" y="5.7" width="2" height="10.6" rx="1"/><rect x="128" y="0.0" width="2" height="22.0" rx="1"/><rect x="132" y="1.0" width="2" height="20.1" rx="1"/><rect x="136" y="3.7" width="2" height="14.5" rx="1"/><rect x="140" y="5.9" width="2" height="10.3" rx="1"/><rect x="144" y="3.4" width="2" height="15.3" rx="1"/><rect x="148" y="5.9" width="2" height="10.2" rx="1"/><rect x="152" y="5.6" width="2" height="10.7" rx="1"/><rect x="156" y="6.8" width="2" height="8.4" rx="1"/><rect x="160" y="7.0" width="2" height="8.1" rx="1"/><rect x="164" y="6.6" width="2" height="8.9" rx="1"/><rect x="168" y="4.9" width="2" height="12.2" rx="1"/><rect x="172" y="5.1" width="2" height="11.8" rx="1"/><rect x="176" y="6.2" width="2" height="9.6" rx="1"/><rect x="180" y="4.8" width="2" height="12.4" rx="1"/><rect x="184" y="0.7" width="2" height="20.7" rx="1"/><rect x="188" y="6.0" width="2" height="9.9" rx="1"/><rect x="192" y="5.8" width="2" height="10.3" rx="1"/><rect x="196" y="1.0" width="2" height="20.0" rx="1"/><rect x="200" y="3.7" width="2" height="14.5" rx="1"/><rect x="204" y="1.7" width="2" height="18.7" rx="1"/><rect x="208" y="2.3" width="2" height="17.3" rx="1"/><rect x="212" y="3.6" width="2" height="14.8" rx="1"/><rect x="216" y="0.0" width="2" height="22.0" rx="1"/><rect x="220" y="5.3" width="2" height="11.4" rx="1"/><rect x="224" y="4.3" width="2" height="13.5" rx="1"/><rect x="228" y="6.1" width="2" height="9.7" rx="1"/><rect x="232" y="4.3" width="2" height="13.4" rx="1"/><rect x="236" y="6.8" width="2" height="8.4" rx="1"/><rect x="240" y="7.1" width="2" height="7.7" rx="1"/><rect x="244" y="6.5" width="2" height="8.9" rx="1"/><rect x="248" y="8.0" width="2" height="5.9" rx="1"/><rect x="252" y="6.4" width="2" height="9.1" rx="1"/><rect x="256" y="4.0" width="2" height="14.0" rx="1"/><rect x="260" y="7.3" width="2" height="7.5" rx="1"/><rect x="264" y="7.0" width="2" height="7.9" rx="1"/><rect x="268" y="5.6" width="2" height="10.9" rx="1"/><rect x="272" y="1.3" width="2" height="19.3" rx="1"/><rect x="276" y="1.9" width="2" height="18.2" rx="1"/></svg></span></p><b class="ph"></b></div>
+      <div class="tl2-f"><span>Music · Bad for Me</span><span>6 moments · 1:32</span></div>
+    </div>
+  </div>
+  <div class="m3">
+    <div><svg class="mi" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M18 6l-2.5 2.5M8.5 15.5 6 18"/></svg><h4>Built around a story</h4><p>It opens on the person, sets up what's at stake and leaves on a question, so people want the full episode.</p></div>
+    <div><svg class="mi" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h2M7 8v8M11 5v14M15 9v6M19 11v2"/></svg><h4>Cut to the music</h4><p>Cuts land in the breaths between lines and on the beat of the track, with the music sitting under the voice.</p></div>
+    <div><svg class="mi" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><circle cx="12" cy="11" r="3"/></svg><h4>Both shapes</h4><p>16:9 for YouTube and your site, 9:16 for Reels, Shorts and TikTok, from the same cut.</p></div>
+  </div>
+  <div class="mfaq"><h4>Questions</h4>
+    <details><summary>Can I choose the music?</summary><p>Yes. Pick a track from the library or set a default in your brand kit.</p></details>
+    <details><summary>Can I swap a moment?</summary><p>Yes. Replace any moment with another line from the episode and it re-cuts around it.</p></details>
+  </div>
+</div></dialog>
+
+<dialog class="modal fxm" id="m-calendar" aria-labelledby="m-calendar-h"><div class="mbody">
+  <button class="mclose" type="button" aria-label="Close">×</button>
+  <header class="mh"><h3 id="m-calendar-h">Your week of posts,<br><span class="mute">already planned.</span></h3><p>Clips, the trailer and posts land on a content calendar at the best times for each platform, with captions written for each app. Move a post, change a caption, then approve the week. Nothing is ever posted without your OK.</p></header>
+  <div class="mcol">
+    <div class="aw"><div class="aw-bar" aria-hidden="true"><img src="/logo.png" alt=""><nav><u>Dashboard</u><u>Episodes</u><u class="on">Social</u></nav><span>+ Create</span><i></i></div><div class="aw-b">
+      <h5 class="big">Social</h5>
+      <div class="calh"><u>Today</u><b>December 2026</b><span><u class="on">Month</u><u>Week</u><u>List</u></span></div>
+      <div class="mcal"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+        <div><small>29</small></div><div><small>30</small></div><div><small>1</small><p><i style="background-image:url(/media/john/clip-trigger.jpg)"></i><b>7:30pm</b>Pull a Trigger</p></div><div><small>2</small><p><i style="background-image:url(/media/john/clip-fear-story.jpg)"></i><b>6:30pm</b>Fear Is a Story</p></div><div><small>3</small></div><div><small>4</small><p><i style="background-image:url(/media/john/clip-fear-soldiers.jpg)"></i><b>6:30pm</b>Soldiers Forget</p></div><div><small>5</small></div>
+        <div><small>6</small><p><i style="background-image:url(/media/john/trailer-916.jpg)"></i><b>6:30pm</b>Trailer</p></div><div><small>7</small></div><div><small>8</small></div><div><small>9</small></div><div><small>10</small></div><div><small>11</small></div><div><small>12</small></div>
+      </div>
+    </div></div>
+    <div class="fpanel"><p class="fpanel-h">Post</p><p class="fpanel-s">Fri, Dec 4 · 6:30 PM</p>
+      <div class="post"><i style="background-image:url(/media/john/clip-fear-soldiers.jpg)"></i><div><b>Soldiers Forget How to Fear</b><p>He spent years learning to run toward danger. Then he had to learn how to live without it.</p></div></div>
+      <div class="chans"><img src="/media/icons/tiktok.svg" alt=""><img src="/media/icons/instagram.svg" alt=""><img src="/media/icons/youtube.svg" alt=""><img src="/media/icons/facebook.svg" alt=""><img src="/media/icons/linkedin.svg" alt=""></div>
+      <div class="fpanel-go">Approve</div>
+    </div>
+  </div>
+  <div class="m3">
+    <div><svg class="mi" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><h4>Planned for you</h4><p>Every clip gets a day and a time based on when your audience is actually watching on each platform.</p></div>
+    <div><svg class="mi" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4"/></svg><h4>A caption for every app</h4><p>A different post for TikTok, Instagram, YouTube, Facebook and LinkedIn, written in your voice, not copied five times.</p></div>
+    <div><svg class="mi" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><h4>You approve, it posts</h4><p>Drag a post to another day, edit the words, swap the clip. Then approve, and it goes out on time.</p></div>
+  </div>
+  <div class="mfaq"><h4>Questions</h4>
+    <details><summary>Which platforms can it post to?</summary><p>TikTok, Instagram, YouTube Shorts, Facebook and LinkedIn, from one calendar.</p></details>
+    <details><summary>Will it ever post without me?</summary><p>No. Every post waits for your approval.</p></details>
+  </div>
+</div></dialog>
+
+<dialog class="modal fxm" id="m-analytics" aria-labelledby="m-analytics-h"><div class="mbody">
+  <button class="mclose" type="button" aria-label="Close">×</button>
+  <header class="mh"><h3 id="m-analytics-h">All your numbers.<br><span class="mute">One place, counted one way.</span></h3><p>Plays from YouTube, Spotify and Apple Podcasts in one dashboard, counted the same way, so you can finally see which episodes, clips and posts are actually growing the show. Podcast analytics across every platform without five logins.</p></header>
+  <div class="mcol">
+    <div class="aw"><div class="aw-bar" aria-hidden="true"><img src="/logo.png" alt=""><nav><u class="on">Dashboard</u><u>Episodes</u><u>Social</u></nav><span>+ Create</span><i></i></div><div class="aw-b">
+      <h5 class="big">Talk2Rami</h5>
+      <div class="tabs2"><u class="on">Overview</u><u>Audience</u><u>Episode rankings</u></div>
+      <div class="kpi"><div class="k1"><small>Plays</small><b>50.3k</b><span>YouTube 48.6k · Spotify 1.4k · Apple 278</span></div><div><small>Plays per episode</small><b>333</b><span>Across 151 episodes</span></div><div><small>Audience size</small><b>1.6k</b><span>124 returning</span></div></div>
+      <div class="card"><p class="lab">Performance <em class="rng"><u>7d</u><u class="on">28d</u><u>90d</u></em></p><svg class="cv" viewBox="0 0 400 100" preserveAspectRatio="none"><path class="g" d="M0 92 H400"/><path class="g" d="M0 50.0 H400"/><path class="l2" pathLength="1" d="M0.0 81.5 L17.4 79.4 L34.8 80.5 L52.2 77.3 L69.6 78.3 L87.0 76.2 L104.3 77.3 L121.7 78.3 L139.1 75.2 L156.5 76.2 L173.9 74.2 L191.3 68.9 L208.7 70.0 L226.1 66.8 L243.5 65.8 L260.9 66.8 L278.3 62.6 L295.7 60.5 L313.0 61.5 L330.4 62.6 L347.8 60.5 L365.2 63.6 L382.6 61.5 L400.0 70.0"/><path class="l1" pathLength="1" d="M0.0 68.9 L17.4 65.8 L34.8 66.8 L52.2 60.5 L69.6 62.6 L87.0 57.4 L104.3 59.4 L121.7 61.5 L139.1 54.2 L156.5 56.3 L173.9 52.1 L191.3 37.4 L208.7 40.5 L226.1 34.2 L243.5 29.0 L260.9 31.1 L278.3 22.7 L295.7 16.4 L313.0 18.5 L330.4 20.6 L347.8 17.5 L365.2 25.9 L382.6 19.5 L400.0 42.6"/></svg></div>
+    </div></div>
+    <div class="fpanel"><p class="fpanel-h">Episode rankings</p><p class="fpanel-s">Last 10 episodes, all platforms</p>
+      <ol class="rank"><li><b>#1</b>Standing Tall After Amputation<span>vs your usual ↑</span></li><li><b>#2</b>LEAD with HEART or DON'T LEAD</li><li><b>#3</b>The Real-Life Hero Behind Sound of Freedom</li><li><b>#4</b>Transparency in Media</li></ol>
+    </div>
+  </div>
+  <div class="m3">
+    <div><svg class="mi" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><h4>Every platform together</h4><p>YouTube, Spotify and Apple Podcasts side by side, plus your RSS downloads, in one view.</p></div>
+    <div><svg class="mi" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19h16M7 15l4-4 3 3 5-6"/></svg><h4>Counted the same way</h4><p>A play is a play. No more comparing YouTube views to Spotify streams to downloads and guessing.</p></div>
+    <div><svg class="mi" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M18 6l-2.5 2.5M8.5 15.5 6 18"/></svg><h4>What actually worked</h4><p>See which episodes and clips brought new people in, so you know what to make more of.</p></div>
+  </div>
+  <div class="mfaq"><h4>Questions</h4>
+    <details><summary>Where does the data come from?</summary><p>Straight from YouTube, Spotify and Apple Podcasts through your connected accounts, plus your own RSS feed.</p></details>
+    <details><summary>Does it count my whole YouTube channel?</summary><p>Only your podcast. Episodes are matched by your podcast playlists, so Shorts and other uploads are counted as clips, not plays.</p></details>
+  </div>
+</div></dialog>
+
+<section class="sec trysec" id="try"><div class="wrap kit">
+  <div class="demo fade" data-s="mini">
+    <video muted loop playsinline preload="none" poster="/media/demos/robbins.jpg" src="/media/demos/robbins.mp4" aria-label="Mel Robbins, captioned live in the selected style"></video>
+    <span class="badge">Minimal</span>
+    <p class="line" aria-hidden="true"></p>
+    <button class="snd" type="button" aria-pressed="false">Sound</button>
+  </div>
+  <div>
+    <div class="sec-h fade" style="margin-bottom:0"><p class="eyebrow">Try it with your podcast</p><h2>Your look on everything.</h2><p>That's real audio with real word timing. Flip through the caption styles while it plays. Pick one once and every clip, trailer, thumbnail and post follows it, so your feed looks like one show instead of five tools.</p></div>
+    <form class="yt" hidden>
+      <label for="yt-url">See for yourself</label>
+      <div class="yt-row"><input id="yt-url" type="url" inputmode="url" placeholder="Paste a YouTube link to one of your episodes" required autocomplete="off"><button class="btn w" type="submit">Preview my show</button></div>
+      <div class="yt-progress" hidden aria-hidden="true"><i></i></div>
+      <p class="yt-status" aria-live="polite"></p>
+      <button class="yt-reset" type="button" hidden>Back to the previous example</button>
+    </form>
+    <div class="seg fade" role="group" aria-label="Caption style"><button type="button" aria-pressed="true" data-s="mini" data-label="Minimal">Minimal</button><button type="button" aria-pressed="false" data-s="edit" data-label="Editorial">Editorial</button><button type="button" aria-pressed="false" data-s="diff" data-label="Difference">Difference</button><button type="button" aria-pressed="false" data-s="karaoke" data-label="Karaoke">Karaoke</button><button type="button" aria-pressed="false" data-s="high" data-label="Highlight">Highlight</button><button type="button" aria-pressed="false" data-s="hormozi" data-label="Hormozi">Hormozi</button></div>
+    <div class="mix fade">
+      <div class="mix-top"><p class="mix-h">Music under it</p><button type="button" class="switch" role="switch" aria-checked="true" aria-label="Music on or off"><span></span></button></div>
+      <div class="rail-wrap"><button type="button" class="rail-nav prev" aria-label="Previous tracks">‹</button><div class="rail" role="listbox" aria-label="Music"><button type="button" class="tcard" role="option" aria-selected="false" data-src="/media/music/bad-for-me.mp3"><span class="tag">Lo-fi</span><b>Bad for Me</b><span class="by">Alder</span></button><button type="button" class="tcard" role="option" aria-selected="false" data-src="/media/music/soul-fire.mp3"><span class="tag">Soul</span><b>Soul Fire Burnin'</b><span class="by">baegel</span></button><button type="button" class="tcard" role="option" aria-selected="false" data-src="/media/music/violin-modern.mp3"><span class="tag">Strings</span><b>Violin Modern</b><span class="by">Strings</span></button><button type="button" class="tcard" role="option" aria-selected="false" data-src="/media/music-local/babel-gustavo-bravetti.mp3" data-local="1"><span class="tag">Trending audio</span><b>Babel</b><span class="by">Gustavo Bravetti</span></button><button type="button" class="tcard" role="option" aria-selected="false" data-src="/media/music-local/demise-of-a-nation-secession-studios.mp3" data-local="1"><span class="tag">Trending audio</span><b>Demise of a Nation</b><span class="by">Secession Studios</span></button><button type="button" class="tcard" role="option" aria-selected="false" data-src="/media/music-local/i-was-only-temporary-my-head-is-empty.mp3" data-local="1"><span class="tag">Trending audio</span><b>I was only temporary</b><span class="by">my head is empty</span></button><button type="button" class="tcard" role="option" aria-selected="false" data-src="/media/music-local/night-trouble-petit-biscuit.mp3" data-local="1"><span class="tag">Trending audio</span><b>Night Trouble</b><span class="by">Petit Biscuit</span></button><button type="button" class="tcard" role="option" aria-selected="false" data-src="/media/music-local/paris-else.mp3" data-local="1"><span class="tag">Trending audio</span><b>Paris</b><span class="by">Else</span></button><button type="button" class="tcard" role="option" aria-selected="false" data-src="/media/music-local/runaway-ye.mp3" data-local="1"><span class="tag">Trending audio</span><b>Runaway</b><span class="by">Ye</span></button><button type="button" class="tcard" role="option" aria-selected="false" data-src="/media/music-local/shelby.mp3" data-local="1"><span class="tag">Trending audio</span><b>Shelby</b><span class="by">&nbsp;</span></button><button type="button" class="tcard" role="option" aria-selected="false" data-src="/media/music-local/solitude-m83-felsmann-tiley.mp3" data-local="1"><span class="tag">Trending audio</span><b>Solitude</b><span class="by">m83, Felsmann + Tiley</span></button><button type="button" class="tcard" role="option" aria-selected="false" data-src="/media/music-local/stargazing-marcelo-de-carvalho.mp3" data-local="1"><span class="tag">Trending audio</span><b>Stargazing</b><span class="by">Marcelo De Carvalho</span></button><button type="button" class="tcard" role="option" aria-selected="false" data-src="/media/music-local/champagne-g-sounds.mp3" data-local="1"><span class="tag">Trending audio</span><b>champagne</b><span class="by">G Sounds</span></button><button type="button" class="tcard" role="option" aria-selected="false" data-src="/media/music-local/do-i-clench-my-fists-ridge-club.mp3" data-local="1"><span class="tag">Trending audio</span><b>do I clench my fists?</b><span class="by">ridge club</span></button></div><button type="button" class="rail-nav next" aria-label="More tracks">›</button></div>
+      <div class="sliders">
+        <label>Voice <input type="range" id="vol-voice" min="0" max="100" value="100"></label>
+        <label>Music <input type="range" id="vol-music" min="0" max="100" value="60"></label>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section class="say"><div class="wrap">
+  <p data-words>Recording is the easy part. Everything that decides whether anyone finds your show isn't. Most podcasts don't quit for lack of things to say. They quit because every episode turns into a week of editing, designing and posting, and the feed goes quiet. Podcatcher takes that week off your plate. Your only job is to hit record.</p>
+</div></section>
+
+<section class="sec appsec" id="app"><div class="wrap">
+  <div class="sec-h fade"><p class="eyebrow">Hands on</p><h2>This is what lands when you create a new episode.<br><span class="mute">Click around.</span></h2><p>One real episode, exactly as Podcatcher hands it back.<br>Switch tabs, play a couple of clips, approve for the week.</p></div>
+  <div class="win fade" id="win" aria-label="Podcatcher, an episode's Content tab">
+    <div class="win-bar"><img src="/logo.png" alt="" width="700" height="320"><nav><span>Dashboard</span><span class="on">Episodes</span><span>Social</span></nav><span class="create">+ Create</span></div>
+    <div class="win-sheet">
+      <div class="ep-head"><img src="/media/john/trailer-169.jpg" alt="" width="240" height="135"><div><h4>Standing Tall After Amputation | Talk2Rami feat. John Register</h4><p>Video · 53:24 · <b>Live on YouTube, Spotify and Apple</b></p></div></div>
+      <div class="tabs" role="tablist" aria-label="Episode">
+        <button role="tab" aria-selected="false" data-pane="details">Details</button>
+        <button role="tab" aria-selected="false" data-pane="analytics">Analytics</button>
+        <button role="tab" aria-selected="true" data-pane="content">Content</button>
+        <span class="dim">Interaction</span>
+      </div>
+      <div class="pane" data-pane="content">
+        <div class="made-h"><b>Made for this episode</b><span>A trailer, clips, titles, thumbnails and posts</span><button class="approve" type="button">Approve all</button></div>
+        <div class="made-grid">
+          <article class="tile tr"><div class="media"><video data-auto muted loop playsinline preload="none" poster="/media/john/trailer-169.jpg" src="/media/john/trailer-169.mp4"></video><button class="snd" type="button" aria-pressed="false">Sound</button></div><div class="cap"><b>Trailer · cold open</b><span>16:9 and 9:16</span></div></article>
+          <article class="tile tx"><div class="txt"><span>Title</span><b>Standing Tall After Amputation</b></div><div class="txt"><span>Description</span><b>Written from the transcript</b></div><div class="txt"><span>Posts</span><b>A caption for every app</b></div></article>
+          <article class="tile cl"><div class="media"><video data-click playsinline preload="none" poster="/media/john/clip-trigger.jpg" src="/media/john/clip-trigger.mp4"></video><button class="play" type="button" aria-label="Play clip">▶</button></div><div class="cap"><b>Pull a Trigger, No Way Back</b><span data-s="Scheduled · Tue 9:00">Ready to post</span></div></article>
+          <article class="tile cl"><div class="media"><video data-click playsinline preload="none" poster="/media/john/clip-fear-soldiers.jpg" src="/media/john/clip-fear-soldiers.mp4"></video><button class="play" type="button" aria-label="Play clip">▶</button></div><div class="cap"><b>Soldiers Forget How to Fear</b><span data-s="Scheduled · Wed 12:00">Ready to post</span></div></article>
+          <article class="tile cl"><div class="media"><video data-click playsinline preload="none" poster="/media/john/clip-fear-story.jpg" src="/media/john/clip-fear-story.mp4"></video><button class="play" type="button" aria-label="Play clip">▶</button></div><div class="cap"><b>Fear Is a Story You Make Up</b><span data-s="Scheduled · Fri 9:00">Ready to post</span></div></article>
+        </div>
+      </div>
+      <div class="pane" data-pane="details" hidden>
+        <div class="det">
+          <div><div class="field"><label>Title</label><div class="inp">Standing Tall After Amputation | Talk2Rami feat. John Register</div></div>
+          <div class="field"><label>Description</label><div class="inp desc">What would you do if everything you'd worked for changed overnight, and the only way forward meant letting go of the life you had before? Today I'm talking to John Register: Paralympic silver medalist, U.S. Army veteran, speaker and author…</div></div></div>
+          <div class="pubbox"><b>Publish</b>
+            <div><img src="/media/icons/youtube.svg" alt=""><span>YouTube</span><em>Live</em></div>
+            <div><img src="/media/icons/spotify.svg" alt=""><span>Spotify</span><em>Live</em></div>
+            <div><img src="/media/icons/applepodcasts.svg" alt=""><span>Apple Podcasts</span><em>Live</em></div>
+          </div>
+        </div>
+      </div>
+      <div class="pane" data-pane="analytics" hidden>
+        <div class="stats"><div><small>Plays</small><strong>50.3k</strong></div><div><small>Plays per episode</small><strong>333</strong></div><div><small>Audience size</small><strong>1.6k</strong></div></div>
+        <div class="chart"><div class="k"><span><i style="--c:var(--pink)"></i>YouTube</span><span><i style="--c:var(--green)"></i>Spotify</span><span><i style="--c:var(--orange)"></i>Apple Podcasts</span></div>
+          <svg viewBox="0 0 600 150" role="img" aria-label="Plays by platform, illustrative"><path stroke="var(--pink)" d="M0 125 C40 118 70 100 110 106 S180 74 220 82 S300 50 340 60 S420 34 460 44 S540 18 600 24"/><path stroke="var(--green)" d="M0 134 C50 126 80 118 120 122 S200 100 240 104 S320 92 360 84 S440 80 480 70 S560 66 600 58"/><path stroke="var(--orange)" d="M0 142 C60 138 100 134 140 136 S220 126 260 128 S340 120 380 117 S460 113 500 106 S570 105 600 100"/></svg></div>
+        <p class="note-s">Talk2Rami, podcast plays only, all platforms. Totals are real; the lines are illustrative.</p>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section class="sec light" id="who"><div class="wrap">
+  <div class="sec-h fade"><p class="eyebrow">Who's it for?</p><h2>Built for the people<br>doing it all by themselves.</h2></div>
+  <div class="who2">
+    <article class="fade"><h3>Creators without a team</h3><p>You wanted to make a podcast, not learn editing, design and five other apps.</p></article>
+    <article class="fade"><h3>Producers and agencies</h3><p>Every client's show in one account, each with its own brand.</p></article>
+    <article class="fade"><h3>YouTube-first video podcasts</h3><p>Grow on YouTube and still show up on Spotify and Apple, from one upload.</p></article>
+  </div>
+</div></section>
+
+<section class="sec" id="faq"><div class="wrap faq-wrap">
+  <div class="sec-h fade"><p class="eyebrow">Questions…</p><h2>and the answers.</h2></div>
+  <div class="faq fade">
+    <details><summary>What is Podcatcher?</summary><p>Podcatcher is one place to run your whole podcast. You record or upload an episode, and it handles everything after: it edits, publishes to YouTube, Spotify, Apple and every podcast app, and turns each episode into a trailer, finished clips, thumbnails, titles and social posts in your show's look. Then it posts them to your channels on a schedule and shows you how everything does, across every platform, in one dashboard.</p></details>
+    <details><summary>How is it different from OpusClip or other AI clip tools?</summary><p>Clip tools give you a pile of rough clips to sort through and finish somewhere else. Podcatcher makes fewer, finished ones, each a full story with captions in your brand. And clips are only one part of it. Podcatcher is built for podcasters, so your episodes, your social channels, your posting schedule and your numbers all live in the same place as the clips.</p></details>
+    <details><summary>How is it different from a podcast host like Buzzsprout or Flightcast?</summary><p>A host gets your episode out and shows you numbers. Podcatcher does that too, then makes the content that brings people to the episode, so you're not stitching four other tools together after every upload.</p></details>
+    <details><summary>Does it post without me?</summary><p>No. Everything waits for your approval. You can change captions and titles, swap a clip or reschedule posts before anything goes out.</p></details>
+    <details><summary>Can it match my podcast's brand?</summary><p>Yes. You set your fonts, colours, caption style and thumbnail look once in your brand kit, and every clip, trailer, thumbnail and post follows your brand guide.</p></details>
+    <details><summary>How do I grow a podcast on YouTube with it?</summary><p>Consistency. Podcatcher was built to keep you consistent without burning you out on editing and writing. Every episode becomes a full package: a strong title and thumbnail, a trailer, and clips for Shorts, Reels and TikTok that point back to the full episode, all scheduled for you. Your job is to record.</p></details>
+    <details><summary>When can I use it?</summary><p>Podcatcher is running real shows now and opening to more podcasters soon.<br><a href="/contact?topic=early">Request early access</a> to get in.</p></details>
+  </div>
+</div></section>
+
+<section class="end"><div class="wrap">
+  <h2 class="fade">Got a show?<br><span>Get in early.</span></h2>
+  <div class="ctas fade"><a class="btn w" href="/contact?topic=early">Get early access</a><a class="btn o" href="/contact">Contact us</a></div>
+</div></section>
 </main>
 
 <footer class="foot"><div class="wrap row">
@@ -37,6 +435,11 @@
   <nav aria-label="Footer"><a href="/contact">Contact</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></nav>
   <div class="social"><a href="https://www.instagram.com/podcatcher.fm/" aria-label="Podcatcher on Instagram" rel="me noopener" target="_blank"><img src="/media/social/instagram.png" alt="" width="28" height="28"></a><a href="https://www.tiktok.com/@podcatcher.fm" aria-label="Podcatcher on TikTok" rel="me noopener" target="_blank"><img src="/media/social/tiktok.png" alt="" width="28" height="28"></a><a href="https://www.youtube.com/@podcatcher" aria-label="Podcatcher on YouTube" rel="me noopener" target="_blank"><img src="/media/social/youtube.png" alt="" width="28" height="28"></a><a href="https://www.linkedin.com/company/podcatcher/" aria-label="Podcatcher on LinkedIn" rel="me noopener" target="_blank"><img src="/media/social/linkedin.png" alt="" width="28" height="28"></a><a href="https://www.facebook.com/people/Podcatcher/61577664298441/" aria-label="Podcatcher on Facebook" rel="me noopener" target="_blank"><img src="/media/social/facebook.png" alt="" width="28" height="28"></a></div>
 </div><div class="wrap legal"><span>© 2026 Podcatcher · Austin, Texas</span></div></footer>
+</div>
+
+<script src="/assets/vendor/gsap.min.js" defer></script>
+<script src="/assets/vendor/ScrollTrigger.min.js" defer></script>
+<script src="/assets/site.js" defer></script>
 <script src="/chrome.js" defer></script>
 </body>
 </html>
