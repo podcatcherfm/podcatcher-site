@@ -390,7 +390,7 @@
             live.start = midOf(d);
           }
           p.loadVideoById({ videoId: L.vid, startSeconds: live.start });
-          live.ready = true; place(); startClock();
+          live.ready = true; place(); startClock(); soundTo(p);   // a tap that came in while loading applies now
         };
         if (L.start != null) go(); else { p.cueVideoById({ videoId: L.vid }); go(); }
         ("requestIdleCallback" in window ? requestIdleCallback : (f) => setTimeout(f, 800))(() => warmUp(), { timeout: 2500 });   // the next one
@@ -409,9 +409,18 @@
     };
     const snd = $(".snd", demo);
     snd.addEventListener("click", () => {
-      if (!live || !live.ready) return;
+      if (!live) return;
+      if (!live.ready || !live.player || !live.player.isMuted) {
+        // still loading: remember the tap, it's applied the moment the player is ready (soundTo)
+        unlocked = true; wantSound = true; label(true); return;
+      }
       const p = live.player, on = p.isMuted();
-      on ? p.unMute() : p.mute(); wantSound = on;
+      if (on) {
+        p.unMute(); p.playVideo();
+        // YouTube sometimes refuses the first unmute from a tap outside its own frame: check, and try once more
+        setTimeout(() => { try { if (live && live.player === p && (p.isMuted() || p.getPlayerState() === 2)) { p.unMute(); p.playVideo(); } } catch (_) {} }, 350);
+      } else p.mute();
+      wantSound = on;
       snd.setAttribute("aria-pressed", String(on)); snd.textContent = on ? "Mute" : "Sound"; setTimeout(syncMusic, 0);
     });
     new IntersectionObserver((es) => es.forEach((e) => {
