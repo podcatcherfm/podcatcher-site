@@ -567,7 +567,9 @@
       let runN = 0, lastId = "", activeId = "";
       const idOf = (s) => (s.match(/(?:v=|youtu\.be\/|shorts\/|live\/|embed\/)([A-Za-z0-9_-]{11})/) || [])[1];
       // paste = go: a YouTube link starts the moment it lands in the box, no click needed
-      input.addEventListener("input", () => { const id = idOf(input.value); if (id && id !== lastId) form.requestSubmit(); });
+      // a channel link (pasted by mistake for an episode) also starts: the server runs it on the channel's newest episode
+      const chanOf = (s) => { const m = s.match(/youtube\.com\/(@[\w.-]{3,30}|channel\/UC[\w-]{22}|c\/[^\/?#\s]+|user\/[^\/?#\s]+)/i); return m ? "ch:" + m[1].toLowerCase() : null; };
+      input.addEventListener("input", () => { const id = idOf(input.value) || chanOf(input.value); if (id && id !== lastId) form.requestSubmit(); });
       // YouTube's player script loads while the page is idle, so it's ready before anyone pastes
       for (const h of ["https://www.youtube.com", "https://i.ytimg.com", "https://www.google.com", API]) {
         const l = document.createElement("link"); l.rel = "preconnect"; l.href = h; l.crossOrigin = ""; document.head.appendChild(l); }
@@ -575,7 +577,7 @@
       form.addEventListener("submit", async (e) => {
         e.preventDefault();
         // the link that's already playing: a second tap (paste already started it) never restarts it
-        const vid = idOf(input.value);
+        const vid = idOf(input.value) || chanOf(input.value);
         if (vid && vid === activeId) return;
         activeId = vid || ""; quickShown = false;
         const myRun = ++runN; lastId = vid || lastId;
@@ -590,6 +592,12 @@
           const j = await r.json();
           if (!r.ok) throw new Error(j.error || "Something went wrong.");
           jobId = j.job; window.__previewApi = API;
+          if (!idm && j.vid && myRun === runN) {             // a channel link: its newest episode starts now
+            setWords([]); line.innerHTML = ""; startLive({ vid: j.vid, start: null, length: 45 });
+            badge.textContent = "Your show"; demo.classList.add("yours"); reset.hidden = false;
+          }
+          const picked = j.picked ? `Your channel's newest episode, “${j.picked.title}”. ` : "";
+          if (picked) say(picked);
           let misses = 0;
           for (;;) {
             await new Promise((res) => setTimeout(res, 400));
@@ -622,7 +630,7 @@
                 setTimeout(() => { if (live && live.reveal && live.played) revealNow(); }, 2500);   // never stay hidden
               }
               setWords(s.live.words); line.innerHTML = "";
-              say("Playing it live. Flip through the styles while we frame it vertical…");
+              say(picked + "Playing it live. Flip through the styles while we frame it vertical…");
               continue;
             }
             // quick pass: a frame-exact vertical clip from the small download, a few seconds in; 1080p swaps in later
