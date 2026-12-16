@@ -409,7 +409,8 @@
       const place = () => {
         const f = $(".frame16", box); if (!f || !live) return;
         const ch = demo.clientHeight, cw = demo.clientWidth, p = $(".poster16", box);
-        const W = ch * 16 / 9, left = Math.max(cw - W, Math.min(0, cw / 2 - live.x * W));
+        // sized to the video's real shape (2.37:1 films too), so YouTube never adds black bars inside the frame
+        const W = ch * (live.ar || 16 / 9), left = Math.max(cw - W, Math.min(0, cw / 2 - live.x * W));
         Object.assign(f.style, { position: "", width: W + "px", height: ch + "px", left: left + "px", top: "0px" });
         if (p) p.style.display = live.revealed ? "none" : "";
         const pf = p && $(".pf", p); if (pf) Object.assign(pf.style, { width: W + "px", height: ch + "px", left: left + "px", top: "0px" });
@@ -599,18 +600,20 @@
             if (myRun !== runN) return;
             if (s.status === "error") throw new Error(s.error);
             setStage(s.status);
-            if (s.live && s.live.track && live && (s.live.exact ? !live.exact : !live.track)) { live.track = s.live.track; live.exact = !!s.live.exact; }
+            // the opening seconds arrive first (tv 1), then the whole clip (tv 2): always take the newer one
+            if (s.live && s.live.track && live) { const tv = s.live.tv || (s.live.exact ? 2 : 1); if (tv > (live.tv || 0)) { live.track = s.live.track; live.exact = !!s.live.exact; live.tv = tv; } }
             if (s.live && s.live.plan && live && !live.plan) live.plan = s.live.plan;   // the framing plan arrives a few seconds in
             if (s.live && live && !live.server && s.status !== "ready") {
               // the server found the exact start and the words: snap to the sentence, captions on
               live.server = true; live.start = s.live.start;
+              const arChanged = !!s.live.ar && Math.abs(s.live.ar - (live.ar || 16 / 9)) > 0.01; if (s.live.ar) live.ar = s.live.ar;
               if (!live.ready) { live.x = s.live.x ?? live.x; live.place && live.place(); }   // aim once, before it plays; never mid-video
               else {
                 // already playing (the usual case): the jump to the sentence is a cut anyway, so the new aim rides on it.
                 // Hidden for that instant, re-aimed, revealed once the new spot is actually playing: no frame ever shows
                 // in the wrong crop (the stray-frame rule).
                 const nx = s.live.x ?? live.x;
-                if (Math.abs(nx - live.x) < 0.02) live.player.seekTo(live.start, true);   // same aim: just jump, nothing to hide
+                if (Math.abs(nx - live.x) < 0.02 && !arChanged) live.player.seekTo(live.start, true);   // same aim: just jump, nothing to hide
                 else {
                   const lb = $(".live .frame16", demo); if (lb) lb.style.opacity = "0";
                   live.x = nx; live.place && live.place(); live.reveal = true;
